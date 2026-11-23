@@ -1,4 +1,4 @@
-export default function BookCard(){
+export default function BookCard({book}){
     return(
         <article>
             {
@@ -9,7 +9,7 @@ export default function BookCard(){
                 alt={`Portada de ${book.title}`}/>
             }
             <h2>{book.title}</h2>
-            <p>Autor/a{book.author_name}</p>
+            <p>Autor/a: {book.author_name}</p>
             <p>Primera publicación: {book.first_publish_year}</p>
         </article>
     )
