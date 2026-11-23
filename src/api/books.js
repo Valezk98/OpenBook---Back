@@ -21,3 +21,13 @@ export default async function addBook(book, token){
 
     return response.data
 }
+
+export async function getBooks(token){
+    const response = axios.get("http://localhost:4000/api/books",
+        {headers: {
+            Authorization : `Bearer ${token}`
+        }}
+    )
+
+    return response.data
+}

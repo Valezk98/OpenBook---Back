@@ -1,8 +1,13 @@
 import apiCon from "../../api/APIcon";
 import { useState } from "react";
 import BookCard from "../BookCard";
+import { useContext } from "react";
+import { AuthContext } from "../../context/AuthContext";
+import addBook from "../../api/books";
 
 export default function Home(){
+
+    const {user, token} = useContext(AuthContext)
 
     //guarda el texto que el user escribe en el input
     const [search, setSearch] = useState("")
@@ -14,6 +19,29 @@ export default function Home(){
     const [error, setError] = useState("")
     //estee se asegura de que el user si ejecutó la busqueda
     const [hasSearched, setHasSearched] = useState(false)
+    const [message, setMessage] = useState("")
+
+    const handleAddBook = async (book) =>{
+
+        if(!user){
+            setMessage("Inicia sesión para agregar libros.")
+            return; 
+        }
+
+        try {
+            const response = await addBook(book, token);
+            setMessage(response.message);
+        } catch (error) {
+            if(error.response.status === 409){
+                setMessage("Este libro ya está en tu biblioteca")
+            } else {
+                setMessage("No se pudo agregar")
+            }
+            
+        }
+    }
+
+    
 
     const handleSearch = async (event) => {
         event.preventDefault()
@@ -60,12 +88,13 @@ export default function Home(){
                 </button>
             </form>
 
+            {message && <p>{message}</p>}
             {error && <p>{error}</p>}
 
             <section>
                 {books.map(book => (
                     <article>
-                        <BookCard key={book.key} book={book}></BookCard>
+                        <BookCard key={book.key} book={book} onAddBook={handleAddBook}></BookCard>
                     </article>
                 ))}
 

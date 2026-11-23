@@ -1,4 +1,4 @@
-export default function BookCard({book}){
+export default function BookCard({book, onAddBook}){
     return(
         <article>
             {
@@ -9,8 +9,12 @@ export default function BookCard({book}){
                 alt={`Portada de ${book.title}`}/>
             }
             <h2>{book.title}</h2>
-            <p>Autor/a: {book.author_name}</p>
-            <p>Primera publicación: {book.first_publish_year}</p>
+            <p>Autor/a: {book.author_name || "Desconocido"}</p>
+            <p>Primera publicación: {book.first_publish_year || "Desconocido"}</p>
+
+            <button onClick={()=> onAddBook(book)}>
+                Agregar a mi biblioteca
+            </button>
         </article>
     )
 }
