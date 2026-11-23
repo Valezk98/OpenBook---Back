@@ -1,0 +1,55 @@
+import './App.css'
+import Home from './components/views/Home.jsx'
+import Login from './components/views/Login.jsx'
+import Register from './components/views/Register.jsx'
+// import Profile from './components/views/Profile.jsx'
+// import BookPage from './components/views/BookPage.jsx'
+// import Library from './components/views/Library.jsx'
+import { Route, Routes, Link } from 'react-router-dom'
+import { useContext } from 'react'
+import { AuthContext } from './context/AuthContext.jsx'
+
+
+function App() {
+
+  const {user, logout}= useContext(AuthContext)
+
+ return (
+<>
+  <header>
+    <nav>
+      <Link to="/">Booktrack</Link>
+      <Link to="/">Inicio</Link>
+
+      {!user ? (
+        <>
+        <Link to="/Login">Ingresar</Link>
+        <Link to ="/Register">Registrarse</Link>
+        </>
+      ) : (
+        <>
+        <span>{user.name}</span>
+
+        <button onClick={logout}>
+          Cerrar sesión
+        </button>
+        </>
+      )}
+    </nav>
+  </header>
+
+
+  <Routes>
+    <Route path='/' element={<Home/>}/>
+    <Route path='/register' element={<Register/>} />
+    <Route path='/login' element={<Login/>}/>
+    {/* <Route path='/Profile' element={<Profile/>}/>
+    <Route path='/Book:id' element={<BookPage/>}/>
+    <Route path='/Library' element={<Library/>}/> */}
+  </Routes>
+ 
+ 
+ </>)
+}
+
+export default App
