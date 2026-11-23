@@ -4,13 +4,15 @@ import axios from "axios";
 
 export default async function addBook(book, token){
 
-    const response = await axios.post("http://localhost:4000/api/books",
-        {
-            openLibraryKey: book.key,
-            title: book.title,
-            author: book.author_name || [],
-            cover: book.cover_i || null
-        },
+    //datos enviados al backend
+    const bookData = {
+        openLibraryKey: book.key,
+        title: book.title,
+        author: book.author_name || [],
+        coverId: book.cover_i ?? null
+    }
+
+    const response = await axios.post("http://localhost:4000/api/books", bookData,
         {
             headers: 
             {
@@ -23,11 +25,20 @@ export default async function addBook(book, token){
 }
 
 export async function getBooks(token){
-    const response = axios.get("http://localhost:4000/api/books",
+    const response = await axios.get("http://localhost:4000/api/books",
         {headers: {
             Authorization : `Bearer ${token}`
         }}
     )
 
-    return response.data
+    return response.data;
+}
+
+export async function updateBook(bookId, bookData, token){
+
+    const response = await axios.patch(`http://localstorage:4000/api/books/${bookId}`,
+        bookData, { headers: { Authorization : `Bearer ${token}`}}
+    )
+
+    return response.data;
 }

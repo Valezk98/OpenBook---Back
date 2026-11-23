@@ -23,6 +23,8 @@ export default function Home(){
 
     const handleAddBook = async (book) =>{
 
+        ;
+
         if(!user){
             setMessage("Inicia sesión para agregar libros.")
             return; 
@@ -31,6 +33,7 @@ export default function Home(){
         try {
             const response = await addBook(book, token);
             setMessage(response.message);
+            
         } catch (error) {
             if(error.response.status === 409){
                 setMessage("Este libro ya está en tu biblioteca")
@@ -93,7 +96,7 @@ export default function Home(){
 
             <section>
                 {books.map(book => (
-                    <article>
+                    <article key={book.key}>
                         <BookCard key={book.key} book={book} onAddBook={handleAddBook}></BookCard>
                     </article>
                 ))}

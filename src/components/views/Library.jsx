@@ -47,7 +47,7 @@ export default function Library(){
 
             {!loading && books.length > 0 && (
                 <section>
-                    {books.map((book)=>{
+                    {books.map((book)=>(
                         <article key={book._id}>
                             {book.coverId ? (
                                 <img 
@@ -59,7 +59,7 @@ export default function Library(){
                             }
                             <h2>{book.title}</h2>
 
-                            <p>Autor/a: {book.author || "Desconocido"}</p>
+                            <p>Autor/a: {book.author.join(",") || "Desconocido"}</p>
 
                             <p>Estado: {book.status}</p>
 
@@ -68,11 +68,11 @@ export default function Library(){
                             )}
 
                             {book.notes && (
-                                <p>Notas: {book.notas}</p>
+                                <p>Notas: {book.notes}</p>
                             )}
 
                         </article>
-                    })}
+                    ))}
                 </section>
             )}
         </main>

@@ -4,7 +4,7 @@ import Login from './components/views/Login.jsx'
 import Register from './components/views/Register.jsx'
 // import Profile from './components/views/Profile.jsx'
 // import BookPage from './components/views/BookPage.jsx'
-// import Library from './components/views/Library.jsx'
+import Library from './components/views/Library.jsx'
 import { Route, Routes, Link } from 'react-router-dom'
 import { useContext } from 'react'
 import { AuthContext } from './context/AuthContext.jsx'
@@ -29,7 +29,7 @@ function App() {
       ) : (
         <>
         <span>{user.name}</span>
-
+        <Link to="/Library">Mi biblioteca</Link>
         <button onClick={logout}>
           Cerrar sesión
         </button>
@@ -43,9 +43,9 @@ function App() {
     <Route path='/' element={<Home/>}/>
     <Route path='/register' element={<Register/>} />
     <Route path='/login' element={<Login/>}/>
-    {/* <Route path='/Profile' element={<Profile/>}/>
-    <Route path='/Book:id' element={<BookPage/>}/>
-    <Route path='/Library' element={<Library/>}/> */}
+    {/* <Route path='/Profile' element={<Profile/>}/> */}
+    {/* <Route path='/Book:id' element={<BookPage/>}/> */}
+    <Route path='/Library' element={<Library/>}/>
   </Routes>
  
  
