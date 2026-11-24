@@ -36,7 +36,7 @@ export async function getBooks(token){
 
 export async function updateBook(bookId, bookData, token){
 
-    const response = await axios.patch(`http://localstorage:4000/api/books/${bookId}`,
+    const response = await axios.patch(`http://localhost:4000/api/books/${bookId}`,
         bookData, { headers: { Authorization : `Bearer ${token}`}}
     )
 

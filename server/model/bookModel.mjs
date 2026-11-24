@@ -36,9 +36,9 @@ const bookSchema = new mongoose.Schema({
 //la puntuación que le da el propio usuario
     rating: {
         type: Number,
-        min: 1,
+        min: 0,
         max: 10,
-        default: null
+        default: 0
     },
 //alguna nota que le quiera dejar
     notes: {

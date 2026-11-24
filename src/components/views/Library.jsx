@@ -1,6 +1,6 @@
 import { useState, useEffect, useContext } from "react";
 import { AuthContext } from "../../context/AuthContext";
-import { getBooks } from "../../api/books";
+import { getBooks, updateBook } from "../../api/books";
 
 export default function Library(){
 
@@ -9,6 +9,25 @@ export default function Library(){
     const [books, setBooks] = useState([])    
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState("")
+
+    const handleUpdateBooks = async(bookId, field, value) =>{
+        try {
+
+            const fieldToUpdate = {
+                [field]: value
+            }
+
+            await updateBook(bookId, fieldToUpdate, token);
+
+            //prevBooks es el/los libro/s actual/es
+            setBooks((prevBooks)=>(
+                prevBooks.map( (book)=>(book._id === bookId ? {...book, status: newStatus} : book) )
+            ))
+        } catch (error) {
+            console.error(error)
+            setError("No se ha podido actualizar el libro, intenta nuevamente")
+        }
+    }
 
     useEffect(()=>{
         const loadBooks = async () => {
@@ -61,12 +80,46 @@ export default function Library(){
 
                             <p>Autor/a: {book.author.join(",") || "Desconocido"}</p>
 
-                            <p>Estado: {book.status}</p>
+                            <label htmlFor={`status-${book._id}`}>
+                                <p>Estado: </p>
+                            </label>
+                            <select 
+                            id={`status-${book._id}`}
+                            value={book.status}
+                            onChange={(e)=> handleUpdateBooks(book._id, "status" ,e.target.value )}>
+                                <option value="Por leer">Por leer</option>
+                                <option value="Leyendo">Leyendo</option>
+                                <option value="Leído">Leído</option>
+                                <option value="Abandonado">Abandonado</option>
+                                <option value="En pausa">En pausa</option>                                
+                            </select>
 
-                            {book.rating !== null && (
-                                <p>Puntuación: {book.rating}/10</p>
-                            )}
+                            <label htmlFor={`rating-${book._id}`}>
+                                <p>Puntuación</p>
+                            </label>
+                            
+                            <input type="number" 
+                            id={`rating-${book._id}`}
+                            defaultValue={book.rating ?? ""}
+                            min="1"
+                            max="10"
+                            step="1"
+                            onBlur={(e)=>{
+                                const newRating = e.target.value === "" ? null : Number(e.target.value);
 
+                                const invalidRating = Number.isInteger(newRating) || newRating < 0 || newRating > 10 
+
+                                if(invalidRating){
+                                    e.target.value === book.rating ?? 0;
+                                    return;
+                                }
+
+                                if(newRating !== book.rating){
+                                    handleUpdateBooks(book._id, "rating", newRating)
+                                }
+                            }}
+
+                            />
                             {book.notes && (
                                 <p>Notas: {book.notes}</p>
                             )}
