@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom"
+
 export default function BookCard({book, onAddBook}){
     return(
         <article>
@@ -15,6 +17,9 @@ export default function BookCard({book, onAddBook}){
             <button onClick={()=> onAddBook(book)}>
                 Agregar a mi biblioteca
             </button>
+            <Link to={`/book/${book.key.split("/").pop()}`}>
+                Ver detalles
+            </Link>
         </article>
     )
 }

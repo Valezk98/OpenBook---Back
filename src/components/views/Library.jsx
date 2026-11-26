@@ -1,6 +1,6 @@
 import { useState, useEffect, useContext } from "react";
 import { AuthContext } from "../../context/AuthContext";
-import { getBooks, updateBook } from "../../api/books";
+import { getBooks, updateBook, deleteBook } from "../../api/books";
 
 export default function Library(){
 
@@ -21,11 +21,29 @@ export default function Library(){
 
             //prevBooks es el/los libro/s actual/es
             setBooks((prevBooks)=>(
-                prevBooks.map( (book)=>(book._id === bookId ? {...book, status: newStatus} : book) )
+                prevBooks.map( (book)=>(book._id === bookId ? {...book, ...fieldToUpdate} : book) )
             ))
         } catch (error) {
             console.error(error)
             setError("No se ha podido actualizar el libro, intenta nuevamente")
+        }
+    }
+
+    const handleDeleteBooks = async(bookId) =>{
+        try {
+
+            let confirm = window.confirm("¿Eliminar este libro? Esta acción es irreversible")
+
+            if (!confirm) return;
+
+            await deleteBook(bookId, token)
+
+            setBooks(prevBooks => (
+                prevBooks.filter((book) => (book._id !== bookId))
+            ))
+        } catch (error) {
+            console.error(error)
+            setError("No se pudo eliminar, intentalo nuevamente")
         }
     }
 
@@ -48,7 +66,6 @@ export default function Library(){
         } else {
             setLoading(false)
         }    
-
 }, [token]);
 
 
@@ -68,6 +85,10 @@ export default function Library(){
                 <section>
                     {books.map((book)=>(
                         <article key={book._id}>
+                            <button
+                            onClick={()=>{handleDeleteBooks(book._id)}}
+                            >Eliminar</button>
+
                             {book.coverId ? (
                                 <img 
                                 src={`https://covers.openlibrary.org/b/id/${book.coverId}-M.jpg`}
@@ -97,32 +118,41 @@ export default function Library(){
                             <label htmlFor={`rating-${book._id}`}>
                                 <p>Puntuación</p>
                             </label>
+                                <input type="number" 
+                                id={`rating-${book._id}`}
+                                defaultValue={book.rating ?? ""}
+                                min="0"
+                                max="10"
+                                step="1"
+                                onBlur={(e)=>{
+                                    const newRating = e.target.value === "" ? null : Number(e.target.value);
+
+                                    const invalidRating = !Number.isInteger(newRating) || newRating < 0 || newRating > 10 
+
+                                    if(invalidRating){
+                                        e.target.value = book.rating ?? 0;
+                                        return;
+                                    }
+
+                                    if(newRating !== book.rating){
+                                        handleUpdateBooks(book._id, "rating", newRating)
+                                    }
+                                }}/>
                             
-                            <input type="number" 
-                            id={`rating-${book._id}`}
-                            defaultValue={book.rating ?? ""}
-                            min="1"
-                            max="10"
-                            step="1"
+                            <label htmlFor={`notes-${book._id}`}>
+                                <p>Nota personal</p>
+                            </label>
+                            <textarea 
+                            id={`notes-${book._id}`}
+                            defaultValue={book.notes ?? ""}
                             onBlur={(e)=>{
-                                const newRating = e.target.value === "" ? null : Number(e.target.value);
-
-                                const invalidRating = Number.isInteger(newRating) || newRating < 0 || newRating > 10 
-
-                                if(invalidRating){
-                                    e.target.value === book.rating ?? 0;
-                                    return;
-                                }
-
-                                if(newRating !== book.rating){
-                                    handleUpdateBooks(book._id, "rating", newRating)
+                                const newNotes = e.target.value;
+                                if (newNotes !== book.notes ?? "" )
+                                {
+                                    handleUpdateBooks(book._id, "notes", newNotes)
                                 }
                             }}
-
-                            />
-                            {book.notes && (
-                                <p>Notas: {book.notes}</p>
-                            )}
+                            ></textarea>
 
                         </article>
                     ))}

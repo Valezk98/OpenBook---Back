@@ -84,8 +84,9 @@ export const userLogin = async(req,res)=>{
                 name: userExist.name,
                 id: userExist._id,
                 email: userExist.email
-            }
-        })
+            }})
+
+            
     } catch (error){
         res.status(500).json({
             message: `Error al iniciar sesión: ${error}`

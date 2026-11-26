@@ -3,11 +3,13 @@ import Home from './components/views/Home.jsx'
 import Login from './components/views/Login.jsx'
 import Register from './components/views/Register.jsx'
 // import Profile from './components/views/Profile.jsx'
-// import BookPage from './components/views/BookPage.jsx'
+import BookPage from './components/views/BookPage.jsx'
 import Library from './components/views/Library.jsx'
 import { Route, Routes, Link } from 'react-router-dom'
 import { useContext } from 'react'
 import { AuthContext } from './context/AuthContext.jsx'
+import ProtectedRoute from './components/ProtectedRoute.jsx'
+
 
 
 function App() {
@@ -44,8 +46,13 @@ function App() {
     <Route path='/register' element={<Register/>} />
     <Route path='/login' element={<Login/>}/>
     {/* <Route path='/Profile' element={<Profile/>}/> */}
-    {/* <Route path='/Book:id' element={<BookPage/>}/> */}
-    <Route path='/Library' element={<Library/>}/>
+    <Route path='/book/:workId' element={<BookPage />} />
+    
+    <Route path='/Library' element={
+        <ProtectedRoute>
+        <Library/>
+        </ProtectedRoute>
+    }/>
   </Routes>
  
  

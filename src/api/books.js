@@ -42,3 +42,16 @@ export async function updateBook(bookId, bookData, token){
 
     return response.data;
 }
+
+export async function deleteBook(bookId, token){
+
+    const response = await axios.delete(`http://localhost:4000/api/books/${bookId}`,
+        {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+    )
+
+    return response.data
+}

@@ -3,9 +3,12 @@ import axios from "axios";
 import { useForm } from "react-hook-form";
 import { useContext } from "react";
 import { AuthContext } from "../../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
  
 export default function Login(){
+
+    const navigate = useNavigate();
 
     const {register, handleSubmit, reset, formState : { errors, isSubmitting }} = useForm()
     
@@ -23,6 +26,8 @@ export default function Login(){
             const response = await axios.post("http://localhost:4000/api/auth/login", data)
 
             login(response.data.user, response.data.token)
+
+            navigate("/", {replace: true})
             
             setMessage(response.data.message)
 

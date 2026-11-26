@@ -48,6 +48,13 @@ export const updateBook = async (req, res) => {
     try {
         const {status, rating, notes} = req.body;
 
+        const fieldsToUpdate = {};
+
+        if (status !== undefined) fieldsToUpdate.status = status;
+        if( rating !== undefined) fieldsToUpdate.rating = rating;  
+        if( notes !== undefined) fieldsToUpdate.notes = notes;
+
+        
         const updateBook = await book.findOneAndUpdate(
             {
                 _id: req.params.id,
