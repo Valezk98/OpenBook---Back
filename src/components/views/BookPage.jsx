@@ -1,10 +1,16 @@
-import getBookDetails from "../../api/openL";
+import getBookDetails from "../../api/openL.js";
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
+import { useContext } from "react";
+import { AuthContext } from "../../context/AuthContext.jsx"
+import { getBooks } from "../../api/books.js"
 
 export default function BookPage(){
     const {workId} = useParams();
+    const { token } = useContext(AuthContext);
 
+    const [userBook, setUserBook] = useState(null);
+    const [checkingLibrary, setCheckingLibrary]= useState(true);
     const [book, setBook] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
@@ -28,7 +34,32 @@ export default function BookPage(){
 
     fetchBook();
     
-    }, [workId])
+    }, [workId]);
+
+
+    useEffect(()=>{
+        const checkLibrary = async() =>{
+            if(!token){
+                setUserBook(null);
+                setCheckingLibrary(false);
+            }
+
+            try {
+                setCheckingLibrary(true);
+                const books = await getBooks(token);
+                const foundBook = books.find((item)=>item.openLibraryKey === `/works/${workId}`)
+
+                setUserBook(foundBook || null)
+            } catch (error) {
+                console.error(error);
+            } finally {
+                setCheckingLibrary(false)
+            }
+        };
+
+        checkLibrary();
+
+    }, [workId, token])
 
 
     if(loading){
@@ -101,6 +132,37 @@ export default function BookPage(){
             >
                 Consultar en Open Library
             </a>
+
+            <section>
+                <h2>Mi biblioteca</h2>
+
+                {!token ? (
+                    <p>Iniciá sesión para gestionar tu biblioteca.</p>
+
+                ) : checkingLibrary ? (
+                    <p>Comprobando tu biblioteca...</p>
+
+                ) : userBook ? (
+                    <>
+                        <p>Este libro ya está en tu biblioteca.</p>
+
+                        <p>Estado: {userBook.status}</p>
+
+                        <p>
+                            Puntuación: {
+                                userBook.rating === 0
+                                ? "Sin puntuar"
+                                : `${userBook.rating}/10`
+                            }
+                        </p>
+
+                        <p>Notas: {userBook.notes || "Sin notas"}</p>
+                    </>
+
+                ) : (
+                    <p>Este libro todavía no está en tu biblioteca.</p>
+                )}
+            </section>
         </div>
     )
 }
