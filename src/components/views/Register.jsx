@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import axios from "axios";
+import { Link } from "react-router-dom";
 
 export default function Register(){
 
@@ -61,7 +62,7 @@ export default function Register(){
                 </button>
             </form>
 
-            {message && <p>{message}</p>}
+            {message && <p>{message}, <Link to="/">volver al inicio</Link></p>}
             {error && <p>{error}</p>}
         </div>
     )

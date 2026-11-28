@@ -9,7 +9,7 @@ export const getProfile = async (req, res) =>{
         const profile = await user.findById(req.user.userId).select("-password")
 
         if(!profile){
-            res.status(404).json({ message: "Perfil de usuario no encontrado"})
+            return res.status(404).json({ message: "Perfil de usuario no encontrado"})
         }
 
         res.status(200).json(profile)

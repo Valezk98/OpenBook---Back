@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { useContext } from "react";
 import { AuthContext } from "../../context/AuthContext.jsx"
-import { getBooks } from "../../api/books.js"
+import addBook, { getBooks, updateBook } from "../../api/books.js"
 
 export default function BookPage(){
     const {workId} = useParams();
@@ -14,6 +14,43 @@ export default function BookPage(){
     const [book, setBook] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [updateError, setUpdateError] = useState("");
+    const [addingBook, setAddingBook] = useState(false)
+    const [addError, setAddError] = useState("")
+
+    const handleAddBook= async() =>{
+        try {
+            setAddingBook(true);
+            setAddError("")
+
+            const bookToAdd = {
+                key: `/works/${workId}`,
+                title: book.title,
+                author_name: book.authorNames || [],
+                cover_i: book.covers?.[0] ?? null
+            }
+
+            const response = await addBook(bookToAdd, token);
+
+            setUserBook(response.book)
+        } catch (error) {
+            console.error(error)
+            setAddError("No se puedo agregar el libro, intentalo nuevamente")
+        }
+    }
+
+    const handleUpdateUserBook = async(field, value)=>{
+        try {
+            const fieldToUpdate = { [field]: value}
+
+            await updateBook(userBook._id, fieldToUpdate, token);
+
+            setUserBook((prevBook)=>({...prevBook, ...fieldToUpdate}))
+        } catch (error) {
+            console.error(error)
+            setUpdateError("No se ha podido actualizar, intentalo nuevamente.")
+        }
+    }
     
     useEffect(()=>{
         const fetchBook = async () =>{
@@ -42,6 +79,7 @@ export default function BookPage(){
             if(!token){
                 setUserBook(null);
                 setCheckingLibrary(false);
+                return;
             }
 
             try {
@@ -74,7 +112,7 @@ export default function BookPage(){
         return <p>No se encontró el libro</p>
     }
 
-    const description = typeof book.description === "String" ? book.description : book.description?.value;
+    const description = typeof book.description === "string" ? book.description : book.description?.value;
 
     const coverId = book.covers?.[0]
 
@@ -146,21 +184,93 @@ export default function BookPage(){
                     <>
                         <p>Este libro ya está en tu biblioteca.</p>
 
-                        <p>Estado: {userBook.status}</p>
+                        <div>
+                            <label htmlFor="status">
+                                Estado de lectura:
+                            </label>
 
-                        <p>
-                            Puntuación: {
-                                userBook.rating === 0
-                                ? "Sin puntuar"
-                                : `${userBook.rating}/10`
-                            }
-                        </p>
+                            <select
+                                id="status"
+                                value={userBook.status}
+                                onChange={(e) =>
+                                    handleUpdateUserBook("status", e.target.value)
+                                }
+                            >
+                                <option value="Por leer">Por leer</option>
+                                <option value="Leyendo">Leyendo</option>
+                                <option value="Leído">Leído</option>
+                                <option value="Abandonado">Abandonado</option>
+                                <option value="En pausa">En pausa</option>
+                            </select>
+                        </div>
 
-                        <p>Notas: {userBook.notes || "Sin notas"}</p>
+                        <div>
+                            <label htmlFor="rating">
+                                Puntuación personal:
+                            </label>
+
+                            <input
+                                key={userBook._id}
+                                type="number"
+                                id="rating"
+                                defaultValue={userBook.rating ?? 0}
+                                min="0"
+                                max="10"
+                                step="1"
+                                onBlur={(e) => {
+                                    const newRating = e.target.value === ""
+                                        ? 0
+                                        : Number(e.target.value);
+
+                                    const invalidRating =
+                                        !Number.isInteger(newRating) ||
+                                        newRating < 0 ||
+                                        newRating > 10;
+
+                                    if (invalidRating) {
+                                        e.target.value = userBook.rating ?? 0;
+                                        return;
+                                    }
+
+                                    if (newRating !== userBook.rating) {
+                                        handleUpdateUserBook("rating", newRating);
+                                    }
+                                }}
+                            />
+                        </div>
+
+                        <div>
+                            <label htmlFor="notes">
+                                Notas personales:
+                            </label>
+
+                            <textarea
+                                key={userBook._id}
+                                id="notes"
+                                defaultValue={userBook.notes ?? ""}
+                                onBlur={(e) => {
+                                    const newNotes = e.target.value;
+
+                                    if (newNotes !== (userBook.notes ?? "")) {
+                                        handleUpdateUserBook("notes", newNotes);
+                                    }
+                                }}
+                            />
+                        </div>
+
+                        {updateError && <p>{updateError}</p>}
                     </>
 
                 ) : (
-                    <p>Este libro todavía no está en tu biblioteca.</p>
+                   <>
+                     <p>Este libro todavía no está en tu biblioteca.</p>
+
+                     <button onClick={handleAddBook} disabled={addingBook}>
+                        {addingBook ? "Agregando..." : "Agregar"}
+                     </button>
+
+                     {addError && <p>{addError}</p>}
+                   </>
                 )}
             </section>
         </div>
