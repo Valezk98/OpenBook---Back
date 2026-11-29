@@ -2,7 +2,7 @@ import './App.css'
 import Home from './components/views/Home.jsx'
 import Login from './components/views/Login.jsx'
 import Register from './components/views/Register.jsx'
-// import Profile from './components/views/Profile.jsx'
+import Profile from './components/views/Profile.jsx'
 import BookPage from './components/views/BookPage.jsx'
 import Library from './components/views/Library.jsx'
 import { Route, Routes, Link } from 'react-router-dom'
@@ -30,7 +30,7 @@ function App() {
         </>
       ) : (
         <>
-        <span>{user.name}</span>
+        <Link to="/profile">{user.name}</Link>
         <Link to="/Library">Mi biblioteca</Link>
         <button onClick={logout}>
           Cerrar sesión
@@ -45,10 +45,15 @@ function App() {
     <Route path='/' element={<Home/>}/>
     <Route path='/register' element={<Register/>} />
     <Route path='/login' element={<Login/>}/>
-    {/* <Route path='/Profile' element={<Profile/>}/> */}
+    <Route path='/profile' element={
+      <ProtectedRoute>
+        <Profile />
+      </ProtectedRoute>
+    }>
+    </Route>
     <Route path='/book/:workId' element={<BookPage />} />
     
-    <Route path='/Library' element={
+    <Route path='/library' element={
         <ProtectedRoute>
         <Library/>
         </ProtectedRoute>

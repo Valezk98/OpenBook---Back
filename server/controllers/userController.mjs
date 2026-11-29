@@ -6,6 +6,8 @@ import book from "../model/bookModel.mjs";
 
 export const getProfile = async (req, res) =>{
     try {
+
+        res.set("Cache-control", "no-store")
         const profile = await user.findById(req.user.userId).select("-password")
 
         if(!profile){
