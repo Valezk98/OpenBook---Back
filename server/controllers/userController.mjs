@@ -24,7 +24,7 @@ export const getProfile = async (req, res) =>{
 
 export const updateProfile = async(req, res) =>{
     try {
-        const { name, email, password } = req.body;
+        const { name, email, currentPassword, newPassword } = req.body;
 
         const userProfile = await user.findById(req.user.userId)
 
@@ -41,9 +41,23 @@ export const updateProfile = async(req, res) =>{
         if(email !== undefined){
             userProfile.email = email;
         }
-        if(password !== undefined){
-            userProfile.password = await bcrypt.hash(password, 10)
-        };
+        
+        //se comprueba si se envió desde el front alguno de los dos campos
+        const changingPassword = currentPassword !== undefined || newPassword !== undefined;
+
+        if(changingPassword){
+            if(!currentPassword || !newPassword){
+                return res.status(400).json({message: "Debes proporcionar ambas contraseñas"})
+            };
+
+            const passMatch = await bcrypt.compare(currentPassword, userProfile.password)
+
+            if(!passMatch){ 
+                return res.status(400).json({message: "La contraseña actual es incorrecta"})
+            };
+
+            userProfile.password = await bcrypt.hash(newPassword, 10)
+        }
 
         await userProfile.save();
 
@@ -57,6 +71,7 @@ export const updateProfile = async(req, res) =>{
         });
 
     } catch (error) {
+        console.error(error)
         res.status(500).json({ message: "Error interno", error: error.message})
     }
 }

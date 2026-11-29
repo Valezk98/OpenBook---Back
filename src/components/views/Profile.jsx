@@ -1,56 +1,344 @@
-import { AuthContext } from "../../context/AuthContext";
+import { AuthContext } from "../../context/AuthContext.jsx";
 import { useState, useEffect, useContext } from "react";
-import { getProfile } from "../../api/users";
+import { getProfile, updateProfile } from "../../api/users.js";
 
-export default function Profile (){
-    const {token} = useContext(AuthContext);
+export default function Profile() {
+
+    const { token } = useContext(AuthContext);
 
     const [profile, setProfile] = useState(null);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(""); 
+    const [error, setError] = useState("");
 
-    useEffect(()=>{
-        const fetchProfile = async() =>{
+    const [isEditing, setIsEditing] = useState(false);
+    const [saving, setSaving] = useState(false);
+    const [formError, setFormError] = useState("");
+    const [formData, setFormData] = useState({
+        name: "",
+        email: "",
+        currentPassword: "",
+        newPassword: "",
+        confirmPassword: ""
+    });
+
+
+    // Obtener información del perfil
+    useEffect(() => {
+
+        const fetchProfile = async () => {
             try {
-                setLoading(true)
+                setLoading(true);
+                setError("");
 
-                const response = await getProfile(token)
+                const data = await getProfile(token);
 
-                setProfile(response)
+                setProfile(data);
+
             } catch (error) {
-                console.error(error)
-                setError("No se pudo obtener el perfil, por favor recarga la página")
+                console.error(error);
+                setError("No se pudo obtener el perfil, por favor recarga la página");
+
             } finally {
-                setLoading(false)
+                setLoading(false);
+            }
+        };
+
+        if (token) {
+            fetchProfile();
+        } else {
+            setLoading(false);
+        }
+
+    }, [token]);
+
+
+    // Preparar los datos para editar
+    const handleEdit = () => {
+
+        setFormData({
+            name: profile.name,
+            email: profile.email,
+            currentPassword: "",
+            newPassword: "",
+            confirmPassword: ""
+        });
+
+        setFormError("");
+        setIsEditing(true);
+    };
+
+
+    // Actualizar los campos del formulario
+    const handleChange = (event) => {
+
+        setFormData((prevData) => ({
+            ...prevData,
+            [event.target.name]: event.target.value
+        }));
+
+    };
+
+
+    // Guardar los cambios del perfil
+    const handleUpdateProfile = async (event) => {
+
+        event.preventDefault();
+
+        setFormError("");
+
+        // Comprobar si el usuario quiere cambiar la contraseña
+        const wantsPasswordChange = Boolean(
+            formData.currentPassword ||
+            formData.newPassword ||
+            formData.confirmPassword
+        );
+
+        // Comprobar que los tres campos estén completos
+        if (wantsPasswordChange) {
+
+            if (
+                !formData.currentPassword ||
+                !formData.newPassword ||
+                !formData.confirmPassword
+            ) {
+                setFormError("Completá los tres campos de contraseña.");
+                return;
+            }
+
+            // Comprobar que las nuevas contraseñas coincidan
+            if (formData.newPassword !== formData.confirmPassword) {
+                setFormError("Las nuevas contraseñas no coinciden.");
+                return;
             }
         }
 
-        if(token){
-            fetchProfile()
+
+        // Preparar los datos para enviar al backend
+        const profileData = {
+            name: formData.name,
+            email: formData.email
+        };
+
+        // Agregar las contraseñas si el usuario quiere modificarlas
+        if (wantsPasswordChange) {
+
+            profileData.currentPassword = formData.currentPassword;
+            profileData.newPassword = formData.newPassword;
+
         }
-    }, [token]);
 
-    if(loading){ return <p>Cargando perfil...</p> }
 
-    if(error){ return <p>{error}</p> }
+        try {
+            setSaving(true);
 
-    if(!profile){ return <p>Perfil no encontrado</p>}
+            await updateProfile(profileData, token)
 
+            const updatedProfile = await getProfile(token);
+
+            setProfile(updatedProfile);
+
+            // Limpiar los campos del formulario
+            setFormData({
+                name: updatedProfile.name,
+                email: updatedProfile.email,
+                currentPassword: "",
+                newPassword: "",
+                confirmPassword: ""
+            });
+
+            setIsEditing(false);
+
+        } catch (error) {
+
+            console.error(error);
+
+            setFormError(
+                error.response?.data?.message ||
+                "No se pudo actualizar el perfil."
+            );
+
+        } finally {
+            setSaving(false);
+        }
+
+    };
+
+
+    // Cancelar edición
+    const handleCancel = () => {
+
+        setIsEditing(false);
+        setFormError("");
+
+    };
+
+
+    // Estados de carga y error
+    if (loading) {
+        return <p>Cargando perfil...</p>;
+    }
+
+    if (error) {
+        return <p>{error}</p>;
+    }
+
+    if (!profile) {
+        return <p>Perfil no encontrado.</p>;
+    }
+
+
+    // Formatear fecha de nacimiento
     const birthDate = profile.birthDate
-    ? profile.birthDate.slice(0, 10).split("-").reverse().join("/")
-    : "Sin información";
+        ? profile.birthDate.slice(0, 10).split("-").reverse().join("/")
+        : "Sin información";
 
 
-    return(
+    // Renderizar perfil
+    return (
+
         <main>
+
             <h1>Perfil de {profile.name}</h1>
 
-            <p><strong>Nombre: </strong>{profile.name}</p>
+            {isEditing ? (
 
-            <p><strong>email: </strong>{profile.email}</p>
+                <form onSubmit={handleUpdateProfile}>
 
-            <p><strong>fecha de nacimiento: </strong>{birthDate}</p>
+                    <h2>Información personal</h2>
+
+                    <div>
+                        <label htmlFor="name">Nombre:</label>
+
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            value={formData.name}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
+
+
+                    <div>
+                        <label htmlFor="email">Correo electrónico:</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value={formData.email}
+                            onChange={handleChange}
+                            required
+                        />
+                    </div>
+
+
+                    <div>
+                        <p>
+                            <strong>Fecha de nacimiento:</strong> {birthDate}
+                        </p>
+                    </div>
+
+
+                    <hr />
+
+
+                    <h2>Cambiar contraseña</h2>
+
+                    <p>
+                        (Dejá estos campos vacíos si no querés modificar tu contraseña.)
+                    </p>
+
+
+                    <div>
+                        <label htmlFor="currentPassword">
+                            Contraseña actual:
+                        </label>
+
+                        <input
+                            type="password"
+                            id="currentPassword"
+                            name="currentPassword"
+                            value={formData.currentPassword}
+                            onChange={handleChange}
+                            autoComplete="current-password"
+                        />
+                    </div>
+
+
+                    <div>
+                        <label htmlFor="newPassword">
+                            Nueva contraseña:
+                        </label>
+
+                        <input
+                            type="password"
+                            id="newPassword"
+                            name="newPassword"
+                            value={formData.newPassword}
+                            onChange={handleChange}
+                            autoComplete="new-password"
+                        />
+                    </div>
+
+
+                    <div>
+                        <label htmlFor="confirmPassword">
+                            Confirmar nueva contraseña:
+                        </label>
+
+                        <input
+                            type="password"
+                            id="confirmPassword"
+                            name="confirmPassword"
+                            value={formData.confirmPassword}
+                            onChange={handleChange}
+                            autoComplete="new-password"
+                        />
+                    </div>
+
+
+                    {formError && <p>{formError}</p>}
+
+
+                    <button type="submit" disabled={saving}>
+                        {saving ? "Guardando..." : "Guardar cambios"}
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={handleCancel}
+                        disabled={saving}
+                    >
+                        Cancelar
+                    </button>
+
+                </form>
+
+            ) : (
+
+                <>
+                    <p>
+                        <strong>Nombre:</strong> {profile.name}
+                    </p>
+
+                    <p>
+                        <strong>Correo electrónico:</strong> {profile.email}
+                    </p>
+
+                    <p>
+                        <strong>Fecha de nacimiento:</strong> {birthDate}
+                    </p>
+
+
+                    <button onClick={handleEdit}>
+                        Editar perfil
+                    </button>
+                </>
+
+            )}
         </main>
-    )
+    );
 
-} 
+}
