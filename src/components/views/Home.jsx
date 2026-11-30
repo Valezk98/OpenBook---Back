@@ -129,7 +129,8 @@ export default function Home(){
 
             {/* RESULTADOS */}
 
-            <section
+            {hasSearched && 
+                <section
                 id="home-results"
                 className="home-results-section"
             >
@@ -193,6 +194,8 @@ export default function Home(){
                 </div>
 
             </section>
+                
+            }
 
         </main>
     );

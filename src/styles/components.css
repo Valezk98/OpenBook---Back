@@ -205,4 +205,84 @@
         @apply min-w-0;
     }
 
+    /* =========================
+         NAVBAR
+    ========================= */
+    .site-header {
+        @apply w-full;
+    }
+    .site-header--overlay {
+        @apply absolute inset-x-0 top-0 z-50;
+        background-color: transparent;
+    }
+    .site-header--solid {
+        @apply relative z-20 border-b;
+        background-color: var(--color-paper-soft);
+        border-color: var(--color-line);
+    }
+    .site-nav {
+        @apply mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5;
+    }
+    .site-brand {
+        @apply shrink-0 text-2xl font-bold tracking-tight transition;
+    }
+    .site-nav__links {
+        @apply flex flex-wrap items-center justify-end gap-3 sm:gap-6;
+    }
+    .site-nav__link {
+        @apply text-sm font-medium transition;
+    }
+    .site-nav__register {
+        @apply rounded-lg px-4 py-2 text-sm font-medium transition;
+    }
+    .site-nav__logout {
+        @apply rounded-lg border px-3 py-2 text-sm font-medium transition;
+    }
+    /* NAVBAR SOBRE EL HERO */
+    .site-header--overlay .site-brand,
+    .site-header--overlay .site-nav__link {
+        color: var(--color-paper-soft);
+    }
+    .site-header--overlay .site-nav__link:hover {
+        color: var(--color-taupe);
+    }
+    .site-header--overlay .site-nav__register {
+        background-color: var(--color-paper-soft);
+        color: var(--color-ink);
+    }
+    .site-header--overlay .site-nav__register:hover {
+        background-color: var(--color-paper);
+    }
+    .site-header--overlay .site-nav__logout {
+        @apply border-white/40;
+        color: var(--color-paper-soft);
+    }
+    .site-header--overlay .site-nav__logout:hover {
+        background-color: rgb(255 255 255 / 10%);
+    }
+    /* NAVBAR EN PÁGINAS INTERNAS */
+    .site-header--solid .site-brand {
+        color: var(--color-ink);
+    }
+    .site-header--solid .site-nav__link {
+        color: var(--color-walnut);
+    }
+    .site-header--solid .site-nav__link:hover {
+        color: var(--color-terracotta);
+    }
+    .site-header--solid .site-nav__register {
+        background-color: var(--color-walnut);
+        color: var(--color-paper-soft);
+    }
+    .site-header--solid .site-nav__register:hover {
+        background-color: var(--color-terracotta);
+    }
+    .site-header--solid .site-nav__logout {
+        border-color: var(--color-line);
+        color: var(--color-walnut);
+    }
+    .site-header--solid .site-nav__logout:hover {
+        background-color: var(--color-paper);
+    }
+
 }

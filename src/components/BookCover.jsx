@@ -3,14 +3,16 @@ import { useState } from "react";
 const FALLBACK_COVER = "/no_cover_img.png";
 
 export default function BookCover({ coverId, title, size = "M", className = "", imageTitle }) {
-    const [useFallback, setUseFallback] = useState(false);
-    const hasCover = Boolean(coverId) && !useFallback;
+
+    const [failedCoverId, setFailedCoverId] = useState(null);
+
+    const hasCover = Boolean(coverId) && failedCoverId !== coverId;
 
     const handleLoad = (event) => {
         const image = event.currentTarget;
 
         if (image.naturalWidth < 100 || image.naturalHeight < 100) {
-            setUseFallback(true);
+            setFailedCoverId(coverId);
         }
     };
 
@@ -21,7 +23,7 @@ export default function BookCover({ coverId, title, size = "M", className = "", 
             title={imageTitle}
             className={className}
             onLoad={handleLoad}
-            onError={() => setUseFallback(true)}
+            onError={() => setFailedCoverId(coverId)}
         />
     );
 }
