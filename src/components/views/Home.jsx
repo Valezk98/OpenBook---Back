@@ -116,13 +116,15 @@ export default function Home(){
 
                 </div>
 
-                <a
-                    href="#home-results"
-                    className="home-hero__scroll"
-                >
-                    Explora
-                    <span>↓</span>
-                </a>
+                {hasSearched && 
+                    <a
+                        href="#home-results"
+                        className="home-hero__scroll animate-pulse"
+                    >
+                        Explora
+                        <span>↓</span>
+                    </a>
+                }
 
             </section>
 

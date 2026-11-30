@@ -224,19 +224,24 @@
         @apply mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5;
     }
     .site-brand {
-        @apply shrink-0 text-2xl font-bold tracking-tight transition;
+        @apply shrink-0 text-3xl font-bold tracking-tight transition;
+        font-family: "Great Vibes", sans
     }
     .site-nav__links {
         @apply flex flex-wrap items-center justify-end gap-3 sm:gap-6;
+        font-family: "Quicksand", sans
     }
     .site-nav__link {
         @apply text-sm font-medium transition;
+        font-family: "Quicksand", sans
     }
     .site-nav__register {
         @apply rounded-lg px-4 py-2 text-sm font-medium transition;
+        font-family: "Quicksand", sans
     }
     .site-nav__logout {
         @apply rounded-lg border px-3 py-2 text-sm font-medium transition;
+        font-family: "Quicksand", sans
     }
     /* NAVBAR SOBRE EL HERO */
     .site-header--overlay .site-brand,
