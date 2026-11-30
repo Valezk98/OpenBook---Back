@@ -12,7 +12,7 @@ export const userRegister = async (req,res)=>{
         const userExist = await user.findOne({email})
 
         if(userExist){
-            return res.status(400).json({message: 'El mail ingresado ya está registrado'})
+            return res.status(400).json({message: 'El mail ingresado ya está registrado', field: 'email'})
         }
 
         //2 - validar la fecha de nacimiento
@@ -24,7 +24,8 @@ export const userRegister = async (req,res)=>{
             parsedBirthDate > new Date()
         ) {
             return res.status(400).json({
-                message: "La fecha de nacimiento no es válida"
+                message: "La fecha de nacimiento no es válida",
+                field: "birthDate"
             });
         }
 

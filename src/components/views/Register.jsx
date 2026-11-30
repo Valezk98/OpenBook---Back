@@ -1,9 +1,10 @@
-import { useState } from "react";
 import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
 import axios from "axios";
 import { useContext } from "react";
 import { AuthContext } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
+import { registerSchema } from "../../schemas/register.js";
 
 export default function Register(){
 
@@ -11,25 +12,26 @@ export default function Register(){
 
     const navigate = useNavigate()
 
-    const {register, handleSubmit, formState : { errors, isSubmitting}} = useForm();
-
-    const [message, setMessage] = useState("");
-    const [error, setError] = useState("")
-
-
-    // Envio del formulario
+    const {register, handleSubmit, setError, formState : { errors, isSubmitting}} = useForm({
+        resolver: zodResolver(registerSchema),
+        mode: "onBlur"
+    });
 
     const onSubmit = async (data) =>{
-        setMessage("")
-        setError("")
-
         try {
             const response = await axios.post( "http://localhost:4000/api/auth/register", data)
 
             login(response.data.user, response.data.token)
             navigate("/", {replace: true})
         } catch (error) {
-            setError(error.response?.data?.message || "No se pudo completar el registro")
+            const field = error.response?.data?.field;
+            const message = error.response?.data?.message || "No se pudo completar el registro";
+
+            if (["name", "email", "password", "birthDate"].includes(field)) {
+                setError(field, { type: "server", message });
+            } else {
+                setError("root", { type: "server", message });
+            }
         }
     }
 
@@ -40,25 +42,25 @@ export default function Register(){
             <form onSubmit={handleSubmit(onSubmit)}>
                 <div>
                     <label htmlFor="name">Tu nombre de usuario</label>
-                    <input type="text" id="name" {...register("name", {required: "El nombre es obligatorio"})} />
+                    <input type="text" id="name" {...register("name")} />
                     {errors.name && <p>{errors.name.message}</p>}
                 </div>
 
                 <div>
                     <label htmlFor="email">Tu correo electrónico</label>
-                    <input type="email" id="email" {...register ("email", {required : "El email es obligatorio"})}/>
+                    <input type="email" id="email" {...register("email")}/>
                     {errors.email && <p>{errors.email.message}</p>}
                 </div>
 
                 <div>
                     <label htmlFor="password">Tu contraseña</label>
-                    <input type="password" id="password" {...register("password", {required: "ingresa una contraseña"})}/>
+                    <input type="password" id="password" {...register("password")}/>
                     {errors.password && <p>{errors.password.message}</p>}
                 </div>
 
                 <div>
                     <label htmlFor="birthDate">Tu fecha de nacimiento</label>
-                    <input type="date" id="birthDate" {...register("birthDate", {required: "Ingresa tu fecha de nacimiento"})}/>
+                    <input type="date" id="birthDate" {...register("birthDate")}/>
                     {errors.birthDate && <p>{errors.birthDate.message}</p>}
                 </div>
 
@@ -67,8 +69,7 @@ export default function Register(){
                 </button>
             </form>
 
-            {message && <p>{message}</p>}
-            {error && <p>{error}</p>}
+            {errors.root && <p>{errors.root.message}</p>}
         </div>
     )
 }
