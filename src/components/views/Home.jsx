@@ -49,7 +49,7 @@ export default function Home(){
     const handleSearch = async (event) => {
         event.preventDefault()
         
-        if(!search.trim) return;
+        if(!search.trim()) return;
 
         setLoading(true)
         setError("")
@@ -69,44 +69,131 @@ export default function Home(){
     }
 
     return(
-        <main>
-            <h1> Booktrack </h1>
-        
-            <p>Buscá libros y organiza tu catalogo personal</p>
+        <main className="home-page">
+            {/* HERO */}
 
-            <form onSubmit={handleSearch}>
-                <input 
-                type="text" 
-                placeholder="Busca un libro" 
-                value={search}
-                onChange={
-                    (event)=>{
-                        setSearch(event.target.value);
-                        setHasSearched(false);
-                    }}
-                 />
+            <section className="home-hero">
 
-                <button type="submit" disabled={loading}>
-                {loading ? "Buscando..." : "Buscar"}
-                </button>
-            </form>
+                <div className="home-hero__overlay"></div>
 
-            {message && <p>{message}</p>}
-            {error && <p>{error}</p>}
+                <div className="home-hero__content">
 
-            <section>
-                {books.map(book => (
-                    <article key={book.key}>
-                        <BookCard key={book.key} book={book} onAddBook={handleAddBook}></BookCard>
-                    </article>
-                ))}
+                    <span className="home-hero__eyebrow">
+                        TU BIBLIOTECA PERSONAL
+                    </span>
 
-                {/*si se ejecutó la busqueda, no hay libros, no se espera respuesta de OL
-                y no ocurrió ningun error salta este mensaje*/}
-                {hasSearched && !loading && books.length === 0  && !error && (
-                    <p>No se encontraron resultados</p>
-                )}
+                    <h1 className="home-hero__title">
+                        BookTrack
+                    </h1>
+
+                    <p className="home-hero__subtitle">
+                        Cada libro, una historia.
+                        Cada lector, un mundo.
+                    </p>
+
+                <form onSubmit={handleSearch} className="home-search">
+                    <input 
+                    className="home-search__input"
+                    type="text"
+                    aria-label="Buscar libros"
+                    placeholder="Busca un libro" 
+                    value={search}
+                    onChange={
+                        (event)=>{
+                            setSearch(event.target.value);
+                            setHasSearched(false);
+                        }}
+                    />
+
+                    <button className="btn-primary home-search__button" type="submit" disabled={loading}>
+                    {loading ? "Buscando..." : "Buscar"}
+                    </button>
+                </form>
+
+                <p className="home-hero__hint">
+                        DESCUBRÍ TU PRÓXIMA LECTURA
+                    </p>
+
+                </div>
+
+                <a
+                    href="#home-results"
+                    className="home-hero__scroll"
+                >
+                    Explora
+                    <span>↓</span>
+                </a>
+
             </section>
+
+
+            {/* RESULTADOS */}
+
+            <section
+                id="home-results"
+                className="home-results-section"
+            >
+
+                <div className="home-container">
+
+                    {message && (
+                        <p className="home-feedback" role="status">
+                            {message}
+                        </p>
+                    )}
+
+                    {error && (
+                        <p
+                            className="home-feedback home-feedback--error"
+                            role="alert"
+                        >
+                            {error}
+                        </p>
+                    )}
+
+                    {loading && (
+                        <p className="home-empty">
+                            Buscando libros...
+                        </p>
+                    )}
+
+                    {hasSearched && !loading && books.length === 0 && !error && (
+                        <p className="home-empty">
+                            No se encontraron resultados.
+                        </p>
+                    )}
+
+                    {books.length > 0 && (
+                        <>
+
+                            <h2 className="home-results__title">
+                                Resultados de búsqueda
+                                <span> ({books.length})</span>
+                            </h2>
+
+                            <div className="book-grid">
+
+                                {books.map((book) => (
+                                    <div
+                                        key={book.key}
+                                        className="book-grid__item"
+                                    >
+                                        <BookCard
+                                            book={book}
+                                            onAddBook={handleAddBook}
+                                        />
+                                    </div>
+                                ))}
+
+                            </div>
+
+                        </>
+                    )}
+
+                </div>
+
+            </section>
+
         </main>
-    )
+    );
 }

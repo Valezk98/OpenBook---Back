@@ -1,0 +1,204 @@
+@layer components {
+
+    /* =========================
+       BOOK CARDS
+    ========================= */
+
+    .book-card {
+        @apply overflow-hidden rounded-xl border p-4 shadow-sm transition;
+        background-color: var(--color-paper-soft);
+        border-color: var(--color-line);
+        font-family: var(--font-quicksand);
+    }
+
+    .book-card__cover {
+        @apply w-full rounded-lg object-cover;
+        font-family: var(--font-quicksand);
+    }
+
+    .book-card__title {
+        @apply text-lg font-semibold leading-snug;
+        color: var(--color-ink);
+        font-family: var(--font-quicksand);
+    }
+
+    .book-card__author {
+        @apply text-sm;
+        color: var(--color-walnut);
+        font-family: var(--font-quicksand);    
+    }
+
+
+    /* =========================
+       BUTTONS
+    ========================= */
+
+    .btn-primary {
+        @apply rounded-lg px-4 py-2 font-medium transition;
+        background-color: var(--color-walnut);
+        color: var(--color-paper-soft);
+    }
+
+    .btn-primary:hover {
+        background-color: var(--color-terracotta);
+    }
+
+
+    /* =========================
+       TEXTS
+    ========================= */
+
+    .text-heading {
+        @apply text-2xl font-bold;
+        color: var(--color-ink);
+    }
+
+    .text-muted {
+        @apply text-sm;
+        color: var(--color-taupe);
+    }
+
+
+    /* =========================
+       HOME HERO
+    ========================= */
+
+    .home-hero {
+        @apply relative flex items-center justify-center overflow-hidden px-5 text-center;
+
+        min-height: 100svh;
+
+        background-color: var(--color-ink);
+        background-image: url("/images/library-hero.jpg");
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    .home-hero__overlay {
+        @apply absolute inset-0;
+
+        background: linear-gradient(
+            90deg,
+            rgba(35, 25, 20, 0.75),
+            rgba(35, 25, 20, 0.45),
+            rgba(35, 25, 20, 0.75)
+        );
+    }
+
+    .home-hero__content {
+        @apply relative z-10 mx-auto w-full max-w-3xl;
+    }
+
+    .home-hero__eyebrow {
+        @apply text-xs font-semibold uppercase tracking-[0.3em];
+        color: var(--color-taupe);
+    }
+
+    .home-hero__title {
+        @apply mt-5 text-6xl tracking-tight sm:text-7xl md:text-8xl;
+        color: var(--color-paper-soft);
+        font-family: var(--font-display);
+        font-weight: 400;
+    }
+
+    .home-hero__subtitle {
+        @apply mt-4 text-base leading-relaxed sm:text-lg;
+        color: var(--color-paper);
+    }
+
+
+    /* =========================
+       HOME SEARCH
+    ========================= */
+
+    .home-search {
+        @apply mx-auto mt-9 flex w-full max-w-2xl flex-col gap-2 rounded-xl p-2 sm:flex-row;
+        background-color: var(--color-paper-soft);
+    }
+
+    .home-search__input {
+        @apply min-w-0 flex-1 rounded-lg border-0 bg-transparent px-4 py-3 outline-none;
+        color: var(--color-ink);
+    }
+
+    .home-search__input::placeholder {
+        color: var(--color-taupe);
+    }
+
+    .home-search__input:focus {
+        @apply ring-2;
+        --tw-ring-color: var(--color-taupe);
+    }
+
+    .home-search__button {
+        @apply whitespace-nowrap rounded-lg px-7 py-3 disabled:cursor-not-allowed disabled:opacity-60;
+    }
+
+    .home-hero__hint {
+        @apply mt-7 text-xs font-medium tracking-[0.2em];
+        color: var(--color-paper);
+    }
+
+    .home-hero__scroll {
+        @apply absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-xs;
+        color: var(--color-paper);
+    }
+
+    .home-hero__scroll span {
+        @apply text-xl;
+    }
+
+
+    /* =========================
+       HOME RESULTS
+    ========================= */
+
+    .home-results-section {
+        @apply px-5 py-16 md:py-20;
+        min-height: 300px;
+        background-color: var(--color-paper);
+    }
+
+    .home-container {
+        @apply mx-auto max-w-6xl;
+    }
+
+    .home-results__title {
+        @apply mb-8 text-2xl font-bold;
+        color: var(--color-ink);
+    }
+
+    .home-results__title span {
+        @apply text-base font-normal;
+        color: var(--color-taupe);
+    }
+
+    .home-feedback {
+        @apply mb-6 text-center text-sm font-medium;
+        color: var(--color-olive);
+    }
+
+    .home-feedback--error {
+        color: #A33D32;
+    }
+
+    .home-empty {
+        @apply py-12 text-center;
+        color: var(--color-walnut);
+    }
+
+
+    /* =========================
+       BOOK GRID
+    ========================= */
+
+    .book-grid {
+        @apply grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4;
+    }
+
+    .book-grid__item {
+        @apply min-w-0;
+    }
+
+}

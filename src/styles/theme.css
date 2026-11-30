@@ -1,0 +1,21 @@
+@theme {
+    /* Fondos */
+    --color-paper: #E7DDCB;
+    --color-paper-soft: #F2EBDD;
+
+    /* Textos */
+    --color-ink: #382A23;
+    --color-walnut: #695345;
+    --color-taupe: #A58C72;
+
+    /* Acentos */
+    --color-terracotta: #A66B43;
+    --color-olive: #77704D;
+
+    /* Bordes */
+    --color-line: #D2C4AF;
+
+    /* Fuentes */
+    --font-quicksand: "Quicksand", sans-serif;
+    --font-display: "Great Vibes", cursive;
+}

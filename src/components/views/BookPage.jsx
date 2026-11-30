@@ -4,6 +4,7 @@ import { useParams } from "react-router-dom";
 import { useContext } from "react";
 import { AuthContext } from "../../context/AuthContext.jsx"
 import addBook, { getBooks, updateBook } from "../../api/books.js"
+import BookCover from "../BookCover.jsx"
 
 export default function BookPage(){
     const {workId} = useParams();
@@ -123,14 +124,13 @@ export default function BookPage(){
                 <h2>{book.subtitle}</h2>
             )}
             <div>
-                {coverId ? (
-                    <img
-                    src={`https://covers.openlibrary.org/b/id/${coverId}-L.jpg`}
-                    alt={`Portada de ${book.title}`}
-                    />
-                    ) : (
-                        <p>Sin portada disponible</p>
-                    )}
+                <BookCover
+                    key={coverId || "fallback"}
+                    coverId={coverId}
+                    title={book.title}
+                    size="L"
+                    className="w-40 rounded-lg object-cover"
+                />
             </div>
 
             <p>

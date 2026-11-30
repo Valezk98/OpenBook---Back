@@ -1,6 +1,7 @@
 import { useState, useEffect, useContext } from "react";
 import { AuthContext } from "../../context/AuthContext";
 import { getBooks, updateBook, deleteBook } from "../../api/books";
+import BookCover from "../BookCover.jsx";
 
 export default function Library(){
 
@@ -89,14 +90,14 @@ export default function Library(){
                             onClick={()=>{handleDeleteBooks(book._id)}}
                             >Eliminar</button>
 
-                            {book.coverId ? (
-                                <img 
-                                src={`https://covers.openlibrary.org/b/id/${book.coverId}-M.jpg`}
-                                alt={book.title}
-                                title={book.title}/>
-                            ):(
-                                <p>Sin portada</p> )
-                            }
+                            <BookCover
+                                key={book.coverId || book._id}
+                                coverId={book.coverId}
+                                title={book.title}
+                                imageTitle={book.title}
+                                size="M"
+                                className="w-24 rounded-lg object-cover"
+                            />
                             <h2>{book.title}</h2>
 
                             <p>Autor/a: {book.author.join(",") || "Desconocido"}</p>

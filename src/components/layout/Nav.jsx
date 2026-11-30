@@ -2,7 +2,7 @@ import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";
 
-export default function Header() {
+export default function Navbar() {
   const { user, logout } = useContext(AuthContext);
 
   return (
