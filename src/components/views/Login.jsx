@@ -33,7 +33,11 @@ export default function Login(){
 
             reset()
         } catch (error) {
-            setError(error.response.data || "Hubo un problema al iniciar sesión, por favor intenta de nuevo")
+            if (error.response?.status === 401) {
+        setError("Correo electrónico o contraseña incorrectos.");
+            } else {
+        setError("No se pudo iniciar sesión. Intentalo nuevamente.");
+        }
         }
     }
 

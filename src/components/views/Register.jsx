@@ -1,11 +1,17 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import axios from "axios";
-import { Link } from "react-router-dom";
+import { useContext } from "react";
+import { AuthContext } from "../../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 export default function Register(){
 
-    const {register, handleSubmit, reset, formState : { errors, isSubmitting}} = useForm();
+    const {login} = useContext(AuthContext)
+
+    const navigate = useNavigate()
+
+    const {register, handleSubmit, formState : { errors, isSubmitting}} = useForm();
 
     const [message, setMessage] = useState("");
     const [error, setError] = useState("")
@@ -14,17 +20,16 @@ export default function Register(){
     // Envio del formulario
 
     const onSubmit = async (data) =>{
-        console.log(data)
         setMessage("")
         setError("")
 
         try {
             const response = await axios.post( "http://localhost:4000/api/auth/register", data)
 
-            setMessage(response.data.message)
-            reset()
+            login(response.data.user, response.data.token)
+            navigate("/", {replace: true})
         } catch (error) {
-            setError(error.response.data.message || "No se pudo completar el registro")
+            setError(error.response?.data?.message || "No se pudo completar el registro")
         }
     }
 
@@ -62,7 +67,7 @@ export default function Register(){
                 </button>
             </form>
 
-            {message && <p>{message}, <Link to="/">volver al inicio</Link></p>}
+            {message && <p>{message}</p>}
             {error && <p>{error}</p>}
         </div>
     )

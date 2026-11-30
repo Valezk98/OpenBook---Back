@@ -34,9 +34,23 @@ export const userRegister = async (req,res)=>{
         //4- crear el user
         const newUser = await user.create({ name, email, password: hashedPassword, birthDate: parsedBirthDate})
 
-        res.status(201).json({ message : 'Usuario registrado correctamente', userId: newUser._id})
+        const token = jwt.sign(
+            {
+                email: newUser.email,
+                userId: newUser._id
+            },
+            process.env.JWT_SECRET,
+            { expiresIn: "1d" }
+        );
+
+        res.status(201).json({ message : 'Usuario registrado correctamente',token, user: {
+        id: newUser._id,
+        name: newUser.name,
+        email: newUser.email 
+    }})
     } catch (error) {
-        res.status(500).json({ message : 'Error interno del servidor: ', error})
+        console.error(error)
+        res.status(500).json({ message : 'Error interno del servidor: ', error: error.message})
     }
 }
 

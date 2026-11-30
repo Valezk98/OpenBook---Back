@@ -80,15 +80,32 @@ export const updateProfile = async(req, res) =>{
 
 export const deleteProfile = async(req, res) => {
     try {
-        const userProfile = user.findById(req.user.userId)
+
+        const {currentPassword} = req.body;
+
+        const userProfile = await user.findById(req.user.userId)
 
         if(!userProfile){
-            res.status(404).json({ message: "Perfil no encontrado" })
+           return res.status(404).json({ message: "Perfil no encontrado" })
+        }
+
+        // comprobar que se haya colocado la contraseña 
+        if(!currentPassword){
+            return res.status(400).json({message: "Por favor, escribe la contraseña de la cuenta"})
+        }
+        //verificar la contraseña actual
+        const passMatch = await bcrypt.compare(currentPassword, userProfile.password)
+
+        console.log("¿Se recibió una contraseña?", Boolean(currentPassword));
+        console.log("¿Coincide la contraseña?", passMatch);
+
+        if(!passMatch){
+            return res.status(400).json({ message: "La contraseña es incorrecta"})
         }
 
         await book.deleteMany({userId: req.user.userId})
 
-        await userProfile.findByIdAndDelete(req.user.userId)
+        await user.findByIdAndDelete(req.user.userId)
 
         res.status(200).json({
             message: "Perfil eliminado"

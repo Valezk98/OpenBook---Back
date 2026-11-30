@@ -1,10 +1,12 @@
 import { AuthContext } from "../../context/AuthContext.jsx";
 import { useState, useEffect, useContext } from "react";
-import { getProfile, updateProfile } from "../../api/users.js";
+import { getProfile, updateProfile, deleteProfile } from "../../api/users.js";
+import { useNavigate } from "react-router-dom";
 
 export default function Profile() {
 
-    const { token } = useContext(AuthContext);
+    const { token, logout } = useContext(AuthContext);
+    const navigate = useNavigate()
 
     const [profile, setProfile] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -20,6 +22,11 @@ export default function Profile() {
         newPassword: "",
         confirmPassword: ""
     });
+
+    const [showDeleteForm, setShowDeleteForm] = useState(false);
+    const [deletePassword, setDeletePassword] = useState("");
+    const [deleting, setDeleting] = useState(false);
+    const [deleteError,  setDeleteError]= useState("");
 
 
     // Obtener información del perfil
@@ -171,6 +178,38 @@ export default function Profile() {
         setFormError("");
 
     };
+
+    //eliminar el perfil
+
+    const handleDeleteProfile = async(event)=>{
+        event.preventDefault()
+
+        if(!deletePassword){
+            setDeleteError("Ingresa tu contraseña actual");
+            return;
+        }
+        const confirmDelete = window.confirm("¿Seguro que deseas eliminar el perfil?");
+
+
+        if(!confirmDelete){
+            return;
+        }
+
+        try {
+            setDeleting(true)
+            setDeleteError("")
+
+            await deleteProfile(token, deletePassword);
+
+            logout()
+            navigate("/", {replace: true})
+        } catch (error) {
+            console.error(error)
+            setDeleteError(error.response?.data?.message||"No se pudo eliminar el perfil, intentalo nuevamente")
+        } finally {
+            setDeleting(false)
+        }
+    }
 
 
     // Estados de carga y error
@@ -335,6 +374,61 @@ export default function Profile() {
                     <button onClick={handleEdit}>
                         Editar perfil
                     </button>
+
+                    <button
+                        type="button"
+                        onClick={() => {
+                            setShowDeleteForm(true);
+                            setDeleteError("");
+                        }}
+                    >
+                        Eliminar cuenta
+                    </button>
+
+                    {showDeleteForm && (
+                        <form onSubmit={handleDeleteProfile}>
+
+                            <p>
+                                Esta acción va a eliminar permanentemente tu cuenta
+                                y todos los libros de tu biblioteca.
+                            </p>
+
+                            <div>
+                                <label htmlFor="deletePassword">
+                                    Contraseña actual:
+                                </label>
+
+                                <input
+                                    type="password"
+                                    id="deletePassword"
+                                    value={deletePassword}
+                                    onChange={(e) => setDeletePassword(e.target.value)}
+                                    autoComplete="current-password"
+                                    required
+                                />
+                            </div>
+
+                            {deleteError && <p>{deleteError}</p>}
+
+                            <button type="submit" disabled={deleting}>
+                                {deleting ? "Eliminando..." : "Confirmar eliminación"}
+                            </button>
+
+                            <button
+                                type="button"
+                                disabled={deleting}
+                                onClick={() => {
+                                    setShowDeleteForm(false);
+                                    setDeletePassword("");
+                                    setDeleteError("");
+                                }}
+                            >
+                                Cancelar
+                            </button>
+
+                        </form>
+                    )}
+
                 </>
 
             )}
