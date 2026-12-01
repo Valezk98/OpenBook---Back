@@ -57,7 +57,7 @@ export default function Login() {
                 <aside className="auth-card__aside">
 
                     <Link to="/" className="auth-card__brand">
-                        BookTrack
+                        OpenBook
                     </Link>
 
                     <div className="auth-card__aside-content">

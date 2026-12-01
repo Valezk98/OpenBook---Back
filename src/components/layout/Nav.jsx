@@ -8,7 +8,7 @@ export default function Navbar() {
   return (
     <header className={`site-header`}>
       <nav className="site-nav">
-        <Link to="/" className="site-brand">Booktrack</Link>
+        <Link to="/" className="site-brand">OpenBook</Link>
 
         <div className="site-nav__links">
           <Link to="/" className="site-nav__link">Inicio</Link>

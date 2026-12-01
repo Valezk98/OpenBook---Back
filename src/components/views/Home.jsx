@@ -82,7 +82,7 @@ export default function Home(){
                     </span>
 
                     <h1 className="home-hero__title">
-                        BookTrack
+                        OpenBook
                     </h1>
 
                     <p className="home-hero__subtitle">

@@ -343,7 +343,7 @@ export default function BookPage() {
                                         <h2>Leer en línea</h2>
 
                                         <p>
-                                            Disfrutá de esta edición digital directamente desde BookTrack.
+                                            Disfrutá de esta edición digital directamente desde OpenBook.
                                         </p>
                                     </div>
 
@@ -380,7 +380,7 @@ export default function BookPage() {
 
                             <header className="book-library__header">
 
-                                <span>BOOKTRACK</span>
+                                <span>OpenBook</span>
 
                                 <h2>Mi biblioteca</h2>
 
