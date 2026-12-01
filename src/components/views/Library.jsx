@@ -2,6 +2,7 @@ import { useState, useEffect, useContext } from "react";
 import { AuthContext } from "../../context/AuthContext";
 import { getBooks, updateBook, deleteBook } from "../../api/books";
 import BookCover from "../BookCover.jsx";
+import { Link } from "react-router-dom";
 
 export default function Library(){
 
@@ -134,8 +135,11 @@ export default function Library(){
                 {!loading && books.length > 0 && (
                     <section className="library-grid" aria-label="Mis libros">
 
-                        {books.map((book) => (
+                        {books.map((book) => {
+                            const workId = book.openLibraryKey?.split("/").pop();
+                            const bookPath = workId ? `/book/${workId}` : null;
 
+                            return (
                             <article className="library-card" key={book._id}>
 
                                 {/* INFORMACION DEL LIBRO */}
@@ -143,13 +147,25 @@ export default function Library(){
                                 <div className="library-card__summary">
 
                                     <div className="library-card__cover">
-                                        <BookCover
-                                            coverId={book.coverId}
-                                            title={book.title}
-                                            imageTitle={book.title}
-                                            size="M"
-                                            className="library-card__cover-image"
+                                        {bookPath ? (
+                                            <Link to={bookPath}>
+                                                <BookCover
+                                                    coverId={book.coverId}
+                                                    title={book.title}
+                                                    imageTitle={book.title}
+                                                    size="M"
+                                                    className="library-card__cover-image"/>
+                                            </Link>
+                                        ):
+                                        (
+                                            <BookCover
+                                                coverId={book.coverId}
+                                                title={book.title}
+                                                imageTitle={book.title}
+                                                size="M"
+                                                className="library-card__cover-image"
                                         />
+                                        )}
                                     </div>
 
                                     <div className="library-card__details">
@@ -157,7 +173,13 @@ export default function Library(){
                                         <div className="library-card__title-row">
 
                                             <h2 className="library-card__title">
-                                                {book.title}
+                                                {bookPath ? (
+                                                    <Link to={bookPath}>
+                                                        {book.title}
+                                                    </Link>
+                                                ) : (
+                                                    book.title
+                                                )}
                                             </h2>
 
                                             <button
@@ -284,7 +306,7 @@ export default function Library(){
                                     </div>
                                 </div>
                             </article>
-                        ))}
+                )})}
                     </section>
                 )}
 
