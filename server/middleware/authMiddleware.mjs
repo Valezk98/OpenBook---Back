@@ -4,7 +4,6 @@ const authMiddleware = (req,res,next) =>{
     try {
         //obtener el token del header
         const authHeader = req.headers.authorization
-        console.log(`Auth header: ${authHeader}`)
 
         if(!authHeader || !authHeader.startsWith("Bearer ")){
             return res.status(401).json({message: "No autorizado"})
@@ -15,7 +14,6 @@ const authMiddleware = (req,res,next) =>{
 
         //verificar que el token sea valido
         const verifyToken = jwt.verify(token, process.env.JWT_SECRET)
-        console.log("verifyToken", verifyToken)
 
         //Guardar los datos del user en la request
         req.user = verifyToken;

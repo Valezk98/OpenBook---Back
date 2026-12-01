@@ -14,19 +14,30 @@ function App() {
   <Routes>
     <Route element={<Layout />}>
       <Route path='/' element={<Home/>}/>
+
       <Route path='/register' element={<Register/>} />
+
       <Route path='/login' element={<Login/>}/>
+
       <Route path='/profile' element={
         <ProtectedRoute>
           <Profile />
         </ProtectedRoute>
       } />
+
       <Route path='/book/:workId' element={<BookPage />} />
       <Route path='/library' element={
         <ProtectedRoute>
           <Library/>
         </ProtectedRoute>
       }/>
+
+      {/* <Route path='/read/:workId' element={
+        <ProtectedRoute>
+          <ReaderPage />
+        </ProtectedRoute>
+      } /> */}
+
     </Route>
   </Routes>
   )

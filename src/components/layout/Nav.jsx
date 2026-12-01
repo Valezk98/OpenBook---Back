@@ -1,14 +1,12 @@
 import { useContext } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";
 
 export default function Navbar() {
   const { user, logout } = useContext(AuthContext);
-  const location = useLocation();
-  const isHome = location.pathname === "/"
 
   return (
-    <header className={`site-header ${isHome ? "site-header---overlay": "site-header--solid"}`}>
+    <header className={`site-header`}>
       <nav className="site-nav">
         <Link to="/" className="site-brand">Booktrack</Link>
 

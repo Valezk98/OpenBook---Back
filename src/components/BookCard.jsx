@@ -7,6 +7,37 @@ export default function BookCard({ book, onAddBook }) {
 
     const authors = book.author_name?.join(", ") || "Autor desconocido";
 
+    const availabilityInfo = {
+        open: {
+            label: "Lectura online",
+            className: "open",
+            action: "Leer en Archive.org"
+        },
+
+        borrow_available: {
+            label: "Préstamo disponible",
+            className: "borrow",
+            action: "Consultar préstamo"
+        },
+
+        borrow_unavailable: {
+            label: "Préstamo no disponible",
+            className: "unavailable",
+            action: "Ver opciones"
+        },
+
+        private: {
+            label: "Acceso restringido",
+            className: "restricted",
+            action: "Consultar acceso"
+        }
+
+    }[book.availability?.status];
+
+    const archiveUrl = book.availability?.identifier
+        ? `https://archive.org/details/${encodeURIComponent(book.availability.identifier)}`
+        : null;
+
     return (
         <article className="book-card">
 
@@ -39,6 +70,27 @@ export default function BookCard({ book, onAddBook }) {
                     </p>
                 )}
 
+                {/* DISPONIBILIDAD */}
+
+                {availabilityInfo && (
+
+                    <div className={`book-card__availability book-card__availability--${availabilityInfo.className}`}>
+
+                        <span>
+                            {availabilityInfo.label}
+                        </span>
+                        {archiveUrl && (
+                            <a
+                                href={archiveUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                            >
+                                {availabilityInfo.action} ↗
+                            </a>
+                        )}
+                    </div>
+                )}
+
                 {/* ACCIONES */}
                 <div className="book-card__actions">
 
@@ -46,7 +98,9 @@ export default function BookCard({ book, onAddBook }) {
                         Ver detalles
                     </Link>
 
-                    <button type="button" className="btn-primary" onClick={() => onAddBook(book)}>
+                    <button type="button" className="btn-primary" onClick={() => 
+                    onAddBook(book)
+                    }>
                         Agregar
                     </button>
                 </div>

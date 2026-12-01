@@ -1,3 +1,4 @@
+
 import { AuthContext } from "../../context/AuthContext.jsx";
 import { useState, useEffect, useContext } from "react";
 import { getProfile, updateProfile, deleteProfile } from "../../api/users.js";
@@ -6,7 +7,7 @@ import { useNavigate } from "react-router-dom";
 export default function Profile() {
 
     const { token, logout } = useContext(AuthContext);
-    const navigate = useNavigate()
+    const navigate = useNavigate();
 
     const [profile, setProfile] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -15,6 +16,7 @@ export default function Profile() {
     const [isEditing, setIsEditing] = useState(false);
     const [saving, setSaving] = useState(false);
     const [formError, setFormError] = useState("");
+
     const [formData, setFormData] = useState({
         name: "",
         email: "",
@@ -26,10 +28,11 @@ export default function Profile() {
     const [showDeleteForm, setShowDeleteForm] = useState(false);
     const [deletePassword, setDeletePassword] = useState("");
     const [deleting, setDeleting] = useState(false);
-    const [deleteError,  setDeleteError]= useState("");
+    const [deleteError, setDeleteError] = useState("");
 
 
     // Obtener información del perfil
+
     useEffect(() => {
 
         const fetchProfile = async () => {
@@ -60,6 +63,7 @@ export default function Profile() {
 
 
     // Preparar los datos para editar
+
     const handleEdit = () => {
 
         setFormData({
@@ -76,6 +80,7 @@ export default function Profile() {
 
 
     // Actualizar los campos del formulario
+
     const handleChange = (event) => {
 
         setFormData((prevData) => ({
@@ -87,20 +92,18 @@ export default function Profile() {
 
 
     // Guardar los cambios del perfil
+
     const handleUpdateProfile = async (event) => {
 
         event.preventDefault();
-
         setFormError("");
 
-        // Comprobar si el usuario quiere cambiar la contraseña
         const wantsPasswordChange = Boolean(
             formData.currentPassword ||
             formData.newPassword ||
             formData.confirmPassword
         );
 
-        // Comprobar que los tres campos estén completos
         if (wantsPasswordChange) {
 
             if (
@@ -112,39 +115,31 @@ export default function Profile() {
                 return;
             }
 
-            // Comprobar que las nuevas contraseñas coincidan
             if (formData.newPassword !== formData.confirmPassword) {
                 setFormError("Las nuevas contraseñas no coinciden.");
                 return;
             }
         }
 
-
-        // Preparar los datos para enviar al backend
         const profileData = {
             name: formData.name,
             email: formData.email
         };
 
-        // Agregar las contraseñas si el usuario quiere modificarlas
         if (wantsPasswordChange) {
-
             profileData.currentPassword = formData.currentPassword;
             profileData.newPassword = formData.newPassword;
-
         }
-
 
         try {
             setSaving(true);
 
-            await updateProfile(profileData, token)
+            await updateProfile(profileData, token);
 
             const updatedProfile = await getProfile(token);
 
             setProfile(updatedProfile);
 
-            // Limpiar los campos del formulario
             setFormData({
                 name: updatedProfile.name,
                 email: updatedProfile.email,
@@ -156,7 +151,6 @@ export default function Profile() {
             setIsEditing(false);
 
         } catch (error) {
-
             console.error(error);
 
             setFormError(
@@ -172,266 +166,476 @@ export default function Profile() {
 
 
     // Cancelar edición
-    const handleCancel = () => {
 
+    const handleCancel = () => {
         setIsEditing(false);
         setFormError("");
-
     };
 
-    //eliminar el perfil
 
-    const handleDeleteProfile = async(event)=>{
-        event.preventDefault()
+    // Eliminar el perfil
 
-        if(!deletePassword){
+    const handleDeleteProfile = async (event) => {
+
+        event.preventDefault();
+
+        if (!deletePassword) {
             setDeleteError("Ingresa tu contraseña actual");
             return;
         }
-        const confirmDelete = window.confirm("¿Seguro que deseas eliminar el perfil?");
 
+        const confirmDelete = window.confirm(
+            "¿Seguro que deseas eliminar el perfil?"
+        );
 
-        if(!confirmDelete){
-            return;
-        }
+        if (!confirmDelete) return;
 
         try {
-            setDeleting(true)
-            setDeleteError("")
+            setDeleting(true);
+            setDeleteError("");
 
             await deleteProfile(token, deletePassword);
 
-            logout()
-            navigate("/", {replace: true})
+            logout();
+            navigate("/", { replace: true });
+
         } catch (error) {
-            console.error(error)
-            setDeleteError(error.response?.data?.message||"No se pudo eliminar el perfil, intentalo nuevamente")
+            console.error(error);
+
+            setDeleteError(
+                error.response?.data?.message ||
+                "No se pudo eliminar el perfil, intentalo nuevamente"
+            );
+
         } finally {
-            setDeleting(false)
+            setDeleting(false);
         }
-    }
+    };
 
 
     // Estados de carga y error
+
     if (loading) {
-        return <p>Cargando perfil...</p>;
+        return (
+            <main className="profile-page">
+                <div className="profile-container">
+                    <p className="profile-state">Cargando perfil...</p>
+                </div>
+            </main>
+        );
     }
 
     if (error) {
-        return <p>{error}</p>;
+        return (
+            <main className="profile-page">
+                <div className="profile-container">
+                    <p className="profile-state profile-state--error">
+                        {error}
+                    </p>
+                </div>
+            </main>
+        );
     }
 
     if (!profile) {
-        return <p>Perfil no encontrado.</p>;
+        return (
+            <main className="profile-page">
+                <div className="profile-container">
+                    <p className="profile-state">Perfil no encontrado.</p>
+                </div>
+            </main>
+        );
     }
 
 
     // Formatear fecha de nacimiento
+
     const birthDate = profile.birthDate
         ? profile.birthDate.slice(0, 10).split("-").reverse().join("/")
         : "Sin información";
 
 
     // Renderizar perfil
+
     return (
 
-        <main>
+        <main className="profile-page">
 
-            <h1>Perfil de {profile.name}</h1>
+            <div className="profile-container">
 
-            {isEditing ? (
+                {/* CABECERA */}
 
-                <form onSubmit={handleUpdateProfile}>
+                <header className="profile-header">
 
-                    <h2>Información personal</h2>
+                    <span className="profile-header__eyebrow">
+                        TU CUENTA PERSONAL
+                    </span>
 
-                    <div>
-                        <label htmlFor="name">Nombre:</label>
+                    <h1 className="profile-header__title">
+                        Mi perfil
+                    </h1>
 
-                        <input
-                            type="text"
-                            id="name"
-                            name="name"
-                            value={formData.name}
-                            onChange={handleChange}
-                            required
-                        />
-                    </div>
-
-
-                    <div>
-                        <label htmlFor="email">Correo electrónico:</label>
-
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            value={formData.email}
-                            onChange={handleChange}
-                            required
-                        />
-                    </div>
-
-
-                    <div>
-                        <p>
-                            <strong>Fecha de nacimiento:</strong> {birthDate}
-                        </p>
-                    </div>
-
-
-                    <hr />
-
-
-                    <h2>Cambiar contraseña</h2>
-
-                    <p>
-                        (Dejá estos campos vacíos si no querés modificar tu contraseña.)
+                    <p className="profile-header__subtitle">
+                        Administra tu información y tus datos de acceso.
                     </p>
 
-
-                    <div>
-                        <label htmlFor="currentPassword">
-                            Contraseña actual:
-                        </label>
-
-                        <input
-                            type="password"
-                            id="currentPassword"
-                            name="currentPassword"
-                            value={formData.currentPassword}
-                            onChange={handleChange}
-                            autoComplete="current-password"
-                        />
-                    </div>
+                </header>
 
 
-                    <div>
-                        <label htmlFor="newPassword">
-                            Nueva contraseña:
-                        </label>
+                {/* TARJETA PRINCIPAL */}
 
-                        <input
-                            type="password"
-                            id="newPassword"
-                            name="newPassword"
-                            value={formData.newPassword}
-                            onChange={handleChange}
-                            autoComplete="new-password"
-                        />
-                    </div>
+                <section className="profile-panel">
 
+                    {isEditing ? (
 
-                    <div>
-                        <label htmlFor="confirmPassword">
-                            Confirmar nueva contraseña:
-                        </label>
+                        /* FORMULARIO DE EDICIÓN */
 
-                        <input
-                            type="password"
-                            id="confirmPassword"
-                            name="confirmPassword"
-                            value={formData.confirmPassword}
-                            onChange={handleChange}
-                            autoComplete="new-password"
-                        />
-                    </div>
+                        <form
+                            className="profile-form"
+                            onSubmit={handleUpdateProfile}
+                        >
 
+                            <div className="profile-panel__heading">
 
-                    {formError && <p>{formError}</p>}
+                                <div>
+                                    <h2>Editar información</h2>
+                                    <p>Actualiza los datos de tu cuenta.</p>
+                                </div>
 
-
-                    <button type="submit" disabled={saving}>
-                        {saving ? "Guardando..." : "Guardar cambios"}
-                    </button>
-
-                    <button
-                        type="button"
-                        onClick={handleCancel}
-                        disabled={saving}
-                    >
-                        Cancelar
-                    </button>
-
-                </form>
-
-            ) : (
-
-                <>
-                    <p>
-                        <strong>Nombre:</strong> {profile.name}
-                    </p>
-
-                    <p>
-                        <strong>Correo electrónico:</strong> {profile.email}
-                    </p>
-
-                    <p>
-                        <strong>Fecha de nacimiento:</strong> {birthDate}
-                    </p>
-
-
-                    <button onClick={handleEdit}>
-                        Editar perfil
-                    </button>
-
-                    <button
-                        type="button"
-                        onClick={() => {
-                            setShowDeleteForm(true);
-                            setDeleteError("");
-                        }}
-                    >
-                        Eliminar cuenta
-                    </button>
-
-                    {showDeleteForm && (
-                        <form onSubmit={handleDeleteProfile}>
-
-                            <p>
-                                Esta acción va a eliminar permanentemente tu cuenta
-                                y todos los libros de tu biblioteca.
-                            </p>
-
-                            <div>
-                                <label htmlFor="deletePassword">
-                                    Contraseña actual:
-                                </label>
-
-                                <input
-                                    type="password"
-                                    id="deletePassword"
-                                    value={deletePassword}
-                                    onChange={(e) => setDeletePassword(e.target.value)}
-                                    autoComplete="current-password"
-                                    required
-                                />
                             </div>
 
-                            {deleteError && <p>{deleteError}</p>}
 
-                            <button type="submit" disabled={deleting}>
-                                {deleting ? "Eliminando..." : "Confirmar eliminación"}
-                            </button>
+                            {/* INFORMACIÓN PERSONAL */}
+
+                            <section className="profile-form__section">
+
+                                <h3>Información personal</h3>
+
+                                <div className="profile-form__grid">
+
+                                    <div className="profile-field">
+
+                                        <label htmlFor="name">
+                                            Nombre
+                                        </label>
+
+                                        <input
+                                            className="profile-input"
+                                            type="text"
+                                            id="name"
+                                            name="name"
+                                            value={formData.name}
+                                            onChange={handleChange}
+                                            required
+                                        />
+
+                                    </div>
+
+
+                                    <div className="profile-field">
+
+                                        <label htmlFor="email">
+                                            Correo electrónico
+                                        </label>
+
+                                        <input
+                                            className="profile-input"
+                                            type="email"
+                                            id="email"
+                                            name="email"
+                                            value={formData.email}
+                                            onChange={handleChange}
+                                            required
+                                        />
+
+                                    </div>
+
+
+                                    <div className="profile-field profile-field--readonly">
+
+                                        <label>Fecha de nacimiento</label>
+
+                                        <p>{birthDate}</p>
+
+                                    </div>
+
+                                </div>
+
+                            </section>
+
+
+                            {/* CAMBIO DE CONTRASEÑA */}
+
+                            <section className="profile-form__section">
+
+                                <h3>Cambiar contraseña</h3>
+
+                                <p className="profile-form__hint">
+                                    Dejá estos campos vacíos si no querés modificar tu contraseña.
+                                </p>
+
+                                <div className="profile-form__grid">
+
+                                    <div className="profile-field">
+
+                                        <label htmlFor="currentPassword">
+                                            Contraseña actual
+                                        </label>
+
+                                        <input
+                                            className="profile-input"
+                                            type="password"
+                                            id="currentPassword"
+                                            name="currentPassword"
+                                            value={formData.currentPassword}
+                                            onChange={handleChange}
+                                            autoComplete="current-password"
+                                        />
+
+                                    </div>
+
+
+                                    <div className="profile-field">
+
+                                        <label htmlFor="newPassword">
+                                            Nueva contraseña
+                                        </label>
+
+                                        <input
+                                            className="profile-input"
+                                            type="password"
+                                            id="newPassword"
+                                            name="newPassword"
+                                            value={formData.newPassword}
+                                            onChange={handleChange}
+                                            autoComplete="new-password"
+                                        />
+
+                                    </div>
+
+
+                                    <div className="profile-field">
+
+                                        <label htmlFor="confirmPassword">
+                                            Confirmar nueva contraseña
+                                        </label>
+
+                                        <input
+                                            className="profile-input"
+                                            type="password"
+                                            id="confirmPassword"
+                                            name="confirmPassword"
+                                            value={formData.confirmPassword}
+                                            onChange={handleChange}
+                                            autoComplete="new-password"
+                                        />
+
+                                    </div>
+
+                                </div>
+
+                            </section>
+
+
+                            {formError && (
+                                <p className="profile-error" role="alert">
+                                    {formError}
+                                </p>
+                            )}
+
+
+                            <div className="profile-actions">
+
+                                <button
+                                    type="submit"
+                                    className="profile-button profile-button--primary"
+                                    disabled={saving}
+                                >
+                                    {saving ? "Guardando..." : "Guardar cambios"}
+                                </button>
+
+                                <button
+                                    type="button"
+                                    className="profile-button profile-button--secondary"
+                                    onClick={handleCancel}
+                                    disabled={saving}
+                                >
+                                    Cancelar
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    ) : (
+
+                        /* VISTA DEL PERFIL */
+
+                        <>
+
+                            <div className="profile-summary">
+
+                                <div className="profile-avatar">
+                                    {profile.name?.charAt(0).toUpperCase() || "?"}
+                                </div>
+
+                                <div className="profile-summary__details">
+
+                                    <span>CUENTA PERSONAL</span>
+
+                                    <h2>{profile.name}</h2>
+
+                                    <p>{profile.email}</p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div className="profile-info-grid">
+
+                                <div className="profile-info">
+
+                                    <span>Nombre completo</span>
+                                    <p>{profile.name}</p>
+
+                                </div>
+
+                                <div className="profile-info">
+
+                                    <span>Correo electrónico</span>
+                                    <p>{profile.email}</p>
+
+                                </div>
+
+                                <div className="profile-info">
+
+                                    <span>Fecha de nacimiento</span>
+                                    <p>{birthDate}</p>
+
+                                </div>
+
+                            </div>
+
+
+                            <div className="profile-actions">
+
+                                <button
+                                    type="button"
+                                    className="profile-button profile-button--primary"
+                                    onClick={handleEdit}
+                                >
+                                    Editar perfil
+                                </button>
+
+                            </div>
+
+                        </>
+
+                    )}
+
+                </section>
+
+
+                {/* ELIMINAR CUENTA */}
+
+                {!isEditing && (
+
+                    <section className="profile-danger-zone">
+
+                        <div className="profile-danger-zone__heading">
+
+                            <h2>Zona de seguridad</h2>
+
+                            <p>
+                                La eliminación de tu cuenta es permanente
+                                y también eliminará todos los libros de tu biblioteca.
+                            </p>
+
+                        </div>
+
+
+                        {!showDeleteForm ? (
 
                             <button
                                 type="button"
-                                disabled={deleting}
+                                className="profile-button profile-button--danger"
                                 onClick={() => {
-                                    setShowDeleteForm(false);
-                                    setDeletePassword("");
+                                    setShowDeleteForm(true);
                                     setDeleteError("");
                                 }}
                             >
-                                Cancelar
+                                Eliminar cuenta
                             </button>
 
-                        </form>
-                    )}
+                        ) : (
 
-                </>
+                            <form
+                                className="profile-delete-form"
+                                onSubmit={handleDeleteProfile}
+                            >
 
-            )}
+                                <div className="profile-field">
+
+                                    <label htmlFor="deletePassword">
+                                        Confirma tu contraseña actual
+                                    </label>
+
+                                    <input
+                                        className="profile-input"
+                                        type="password"
+                                        id="deletePassword"
+                                        value={deletePassword}
+                                        onChange={(e) => setDeletePassword(e.target.value)}
+                                        autoComplete="current-password"
+                                        required
+                                    />
+
+                                </div>
+
+
+                                {deleteError && (
+                                    <p className="profile-error" role="alert">
+                                        {deleteError}
+                                    </p>
+                                )}
+
+
+                                <div className="profile-actions">
+
+                                    <button
+                                        type="submit"
+                                        className="profile-button profile-button--danger"
+                                        disabled={deleting}
+                                    >
+                                        {deleting ? "Eliminando..." : "Confirmar eliminación"}
+                                    </button>
+
+                                    <button
+                                        type="button"
+                                        className="profile-button profile-button--secondary"
+                                        disabled={deleting}
+                                        onClick={() => {
+                                            setShowDeleteForm(false);
+                                            setDeletePassword("");
+                                            setDeleteError("");
+                                        }}
+                                    >
+                                        Cancelar
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                        )}
+
+                    </section>
+
+                )}
+
+            </div>
+
         </main>
     );
 

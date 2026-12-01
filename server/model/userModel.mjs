@@ -7,7 +7,13 @@ const userSchema = new mongoose.Schema({
     
     password: { type: String, required: true },
 
-    birthDate: { type: Date, required: true}
+    birthDate: { type: Date, required: true},
+
+    role: {
+        type: String,
+        enum: ["user", "admin"],
+        default: "user"
+    }
 })
 
 const user = mongoose.model("User", userSchema, 'user');

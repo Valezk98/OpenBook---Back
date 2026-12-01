@@ -4,3 +4,11 @@
 
 @import "./styles/theme.css";
 @import "./styles/components.css";
+
+@layer base {
+  html,
+  body,
+  #root {
+    background-color: var(--color-ink);
+  }
+}

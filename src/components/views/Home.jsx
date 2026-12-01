@@ -4,6 +4,7 @@ import BookCard from "../BookCard";
 import { useContext } from "react";
 import { AuthContext } from "../../context/AuthContext";
 import addBook from "../../api/books";
+import { toast } from "react-toastify";
 
 export default function Home(){
 
@@ -19,28 +20,27 @@ export default function Home(){
     const [error, setError] = useState("")
     //estee se asegura de que el user si ejecutó la busqueda
     const [hasSearched, setHasSearched] = useState(false)
-    const [message, setMessage] = useState("")
 
     const handleAddBook = async (book) =>{
 
-        ;
-
         if(!user){
-            setMessage("Inicia sesión para agregar libros.")
-            return; 
+            toast.info("Inicia sesión para agregar libros.")
+            return false; 
         }
 
         try {
             const response = await addBook(book, token);
-            setMessage(response.message);
+            toast.success(response.message);
+
+            return true;
             
         } catch (error) {
-            if(error.response.status === 409){
-                setMessage("Este libro ya está en tu biblioteca")
+            if(error.response?.status === 409){
+                toast.warning("Este libro ya está en tu biblioteca")
             } else {
-                setMessage("No se pudo agregar")
+                toast.error("No se pudo agregar")
             }
-            
+            return false
         }
     }
 
@@ -56,7 +56,6 @@ export default function Home(){
 
         try {
             const results = await apiCon(search)
-
             setBooks(results)
             setHasSearched(true)
         } catch (error) {
@@ -121,7 +120,7 @@ export default function Home(){
                         href="#home-results"
                         className="home-hero__scroll animate-pulse"
                     >
-                        Explora
+                        Tus resultados
                         <span>↓</span>
                     </a>
                 }
@@ -138,21 +137,6 @@ export default function Home(){
             >
 
                 <div className="home-container">
-
-                    {message && (
-                        <p className="home-feedback" role="status">
-                            {message}
-                        </p>
-                    )}
-
-                    {error && (
-                        <p
-                            className="home-feedback home-feedback--error"
-                            role="alert"
-                        >
-                            {error}
-                        </p>
-                    )}
 
                     {loading && (
                         <p className="home-empty">

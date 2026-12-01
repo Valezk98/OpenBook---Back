@@ -6,8 +6,8 @@ export default async function apiCon(query){
         const response = await axios.get(api, {
             params:{
                 q: query,
-                fields: "key, title, author_name, first_publish_year,cover_i,subject",
-                limit:12
+                fields: "key, title, author_name, first_publish_year,cover_i,subject,ia,availability",
+                
             }
         })
 

@@ -9,6 +9,7 @@ export default function useLocalStorage(key, initial){
 
             return savedValue !== null ? JSON.parse(savedValue) : initial
         } catch (error) {
+            console.warn("Error al recuperar datos: ", error)
             return initial
         }
     })

@@ -1,8 +1,10 @@
 export default function Footer() {
   return (
-    <footer>
-      <p>BookTrack</p>
-      <p>Tu biblioteca personal.</p>
+    <footer className="site-footer">
+      <div className="site-footer__inner">
+        <p className="site-footer__brand">BookTrack</p>
+        <p className="site-footer__tagline">Tu biblioteca personal.</p>
+      </div>
     </footer>
   );
 }

@@ -34,6 +34,72 @@
 
 
     /* =========================
+       BOOK AVAILABILITY
+    ========================= */
+
+    .book-card__availability {
+        @apply mt-4 flex flex-col gap-2 rounded-lg border px-3 py-3;
+        font-family: var(--font-quicksand);
+    }
+
+    .book-card__availability span {
+        @apply text-xs font-semibold;
+    }
+
+    .book-card__availability a {
+        @apply text-xs font-medium underline underline-offset-2 transition;
+        width: fit-content;
+    }
+
+    /* LECTURA ONLINE */
+
+    .book-card__availability--open {
+        background-color: #EDF0E5;
+        border-color: #C6CFB5;
+    }
+
+    .book-card__availability--open span,
+    .book-card__availability--open a {
+        color: #586B43;
+    }
+
+    /* PRÉSTAMO DISPONIBLE */
+
+    .book-card__availability--borrow {
+        background-color: #F2EBDD;
+        border-color: var(--color-taupe);
+    }
+
+    .book-card__availability--borrow span,
+    .book-card__availability--borrow a {
+        color: var(--color-walnut);
+    }
+
+    /* PRÉSTAMO NO DISPONIBLE */
+
+    .book-card__availability--unavailable {
+        background-color: #F5EDE2;
+        border-color: #D8C5A8;
+    }
+
+    .book-card__availability--unavailable span,
+    .book-card__availability--unavailable a {
+        color: #94754F;
+    }
+
+    /* ACCESO RESTRINGIDO */
+
+    .book-card__availability--restricted {
+        background-color: #F2E8E5;
+        border-color: #D9B3A9;
+    }
+
+    .book-card__availability--restricted span,
+    .book-card__availability--restricted a {
+        color: #A33D32;
+    }
+
+    /* =========================
        BUTTONS
     ========================= */
 
@@ -190,6 +256,7 @@
     .home-empty {
         @apply py-12 text-center;
         color: var(--color-walnut);
+        
     }
 
 
@@ -206,22 +273,44 @@
     }
 
     /* =========================
+         FOOTER
+    ========================= */
+    .site-footer {
+        @apply w-full;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        background-color: rgba(56, 42, 35, 0.90);
+    }
+
+    .site-footer__inner {
+        @apply mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-5 py-5 text-center sm:flex-row sm:text-left;
+        color: var(--color-paper);
+    }
+
+    .site-footer__brand {
+        @apply text-3xl font-bold tracking-tight;
+        font-family: "Great Vibes", sans;
+        color: var(--color-paper-soft);
+    }
+
+    .site-footer__tagline {
+        @apply text-sm font-medium;
+        font-family: "Quicksand", sans;
+        color: var(--color-taupe);
+    }
+
+    /* =========================
          NAVBAR
     ========================= */
     .site-header {
-        @apply w-full;
-    }
-    .site-header--overlay {
-        @apply absolute inset-x-0 top-0 z-50;
-        background-color: transparent;
-    }
-    .site-header--solid {
-        @apply relative z-20 border-b;
-        background-color: var(--color-paper-soft);
-        border-color: var(--color-line);
+        @apply sticky top-0 z-50 w-full;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        background-color: rgba(56, 42, 35, 0.90);
     }
     .site-nav {
         @apply mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-5;
+        color:  var(--color-paper)
     }
     .site-brand {
         @apply shrink-0 text-3xl font-bold tracking-tight transition;
@@ -288,6 +377,1141 @@
     }
     .site-header--solid .site-nav__logout:hover {
         background-color: var(--color-paper);
+    }
+
+    /* =========================
+       PERSONAL LIBRARY
+    ========================= */
+
+    .library-page {
+        @apply min-h-[70svh] px-5 py-14 md:py-20;
+        background-color: var(--color-ink);
+        background-image:
+            linear-gradient(rgba(35, 25, 20, 0.45), rgba(35, 25, 20, 0.60)),
+            url("/images/library-bg.jpg");
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+
+    .library-container {
+        @apply mx-auto max-w-7xl;
+    }
+
+
+    /* LIBRARY HEADER */
+
+    .library-header {
+        @apply mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end;
+    }
+
+    .library-header__eyebrow {
+        @apply text-xs font-semibold uppercase tracking-[0.25em];
+        color: var(--color-paper);
+        font-family: var(--font-quicksand);
+    }
+
+    .library-header__title {
+        @apply mt-3 text-5xl md:text-6xl;
+        color: var(--color-paper);
+        font-family: var(--font-display);
+        font-weight: 400;
+    }
+
+    .library-header__subtitle {
+        @apply mt-3 text-sm leading-relaxed text-shadow-lg text-shadow-amber-950 sm:text-base;
+        color: var(--color-paper);
+        font-family: var(--font-quicksand);
+    }
+
+    .library-header__count {
+        @apply flex items-center gap-3 self-start rounded-xl border px-5 py-3 sm:self-auto;
+        background-color: var(--color-paper-soft);
+        border-color: var(--color-line);
+    }
+
+    .library-header__count span {
+        @apply text-3xl font-semibold;
+        color: var(--color-walnut);
+        font-family: var(--font-quicksand);
+    }
+
+    .library-header__count p {
+        @apply text-xs font-medium;
+        color: var(--color-taupe);
+        font-family: var(--font-quicksand);
+    }
+
+
+    /* LIBRARY STATES */
+
+    .library-state {
+        @apply rounded-xl border p-6 text-center text-sm;
+        background-color: var(--color-paper-soft);
+        border-color: var(--color-line);
+        color: var(--color-walnut);
+        font-family: var(--font-quicksand);
+    }
+
+    .library-state--error {
+        color: #A33D32;
+    }
+
+    .library-empty {
+        @apply rounded-2xl border px-6 py-16 text-center;
+        background-color: var(--color-paper-soft);
+        border-color: var(--color-line);
+    }
+
+    .library-empty h2 {
+        @apply text-2xl font-semibold;
+        color: var(--color-ink);
+        font-family: var(--font-quicksand);
+    }
+
+    .library-empty p {
+        @apply mx-auto mt-3 max-w-md text-sm leading-relaxed;
+        color: var(--color-walnut);
+        font-family: var(--font-quicksand);
+    }
+
+
+    /* BOOK GRID */
+
+    .library-grid {
+        @apply grid grid-cols-1 gap-6 lg:grid-cols-2;
+    }
+
+
+    /* BOOK CARD */
+
+    .library-card {
+        @apply flex min-w-0 flex-col gap-5 rounded-2xl border p-5 shadow-sm transition;
+        background-color: var(--color-paper-soft);
+        border-color: var(--color-line);
+    }
+
+    .library-card:hover {
+        @apply shadow-md;
+        transform: translateY(-2px);
+    }
+
+    .library-card__summary {
+        @apply grid min-w-0 grid-cols-[6rem_minmax(0,1fr)] gap-4;
+    }
+
+
+    /* COVER */
+
+    .library-card__cover {
+        @apply aspect-[2/3] overflow-hidden rounded-lg;
+        background-color: var(--color-paper);
+    }
+
+    .library-card__cover-image {
+        @apply h-full w-full rounded-lg object-cover;
+    }
+
+
+    /* BOOK INFORMATION */
+
+    .library-card__details {
+        @apply flex min-w-0 flex-col;
+    }
+
+    .library-card__title-row {
+        @apply flex items-start justify-between gap-2;
+    }
+
+    .library-card__title {
+        @apply min-w-0 text-lg font-semibold leading-snug;
+        color: var(--color-ink);
+        font-family: var(--font-quicksand);
+    }
+
+    .library-card__author {
+        @apply mt-2 text-sm leading-relaxed;
+        color: var(--color-walnut);
+        font-family: var(--font-quicksand);
+    }
+
+    .library-card__delete {
+        @apply shrink-0 text-xs font-medium transition;
+        color: var(--color-taupe);
+        font-family: var(--font-quicksand);
+    }
+
+    .library-card__delete:hover {
+        color: #A33D32;
+    }
+
+
+    /* BOOK FIELDS */
+
+    .library-card__fields {
+        @apply grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1fr)_6rem];
+    }
+
+    .library-field {
+        @apply flex min-w-0 flex-col gap-2;
+    }
+
+    .library-field label {
+        @apply text-xs font-semibold;
+        color: var(--color-walnut);
+        font-family: var(--font-quicksand);
+    }
+
+    .library-field__input {
+        @apply w-full min-w-0 rounded-lg border px-3 py-2 text-sm outline-none transition;
+        background-color: #FAF7F0;
+        border-color: var(--color-line);
+        color: var(--color-ink);
+        font-family: var(--font-quicksand);
+    }
+
+    .library-field__input:focus {
+        @apply ring-2;
+        --tw-ring-color: var(--color-taupe);
+    }
+
+    .library-field--notes {
+        grid-column: 1 / -1;
+    }
+
+    .library-field__textarea {
+        @apply min-h-24 resize-y leading-relaxed;
+    }
+
+    .library-field__textarea::placeholder {
+        color: var(--color-taupe);
+    }
+
+
+    /* =========================
+       PROFILE
+    ========================= */
+
+    .profile-page {
+        @apply min-h-[70svh] px-5 py-14 md:py-20;
+        background-color: var(--color-ink);
+        background-image:
+            linear-gradient(rgba(35, 25, 20, 0.45), rgba(35, 25, 20, 0.60)),
+            url("/images/profile.jpg");
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+
+    }
+
+    .profile-container {
+        @apply mx-auto max-w-4xl;
+    }
+
+
+    /* PROFILE HEADER */
+
+    .profile-header {
+        @apply mb-10;
+    }
+
+    .profile-header__eyebrow {
+        @apply text-xs font-semibold uppercase tracking-[0.25em];
+        color: var(--color-paper);
+        font-family: var(--font-quicksand);
+    }
+
+    .profile-header__title {
+        @apply mt-3 text-5xl md:text-6xl;
+        color: var(--color-paper);
+        font-family: var(--font-display);
+        font-weight: 400;
+    }
+
+    .profile-header__subtitle {
+        @apply mt-3 text-sm leading-relaxed sm:text-base text-shadow-lg text-shadow-amber-900;
+        color: var(--color-paper);
+        font-family: var(--font-quicksand);
+    }
+
+
+    /* PROFILE PANEL */
+
+    .profile-panel {
+        @apply rounded-2xl border p-6 shadow-sm md:p-8;
+        background-color: var(--color-paper-soft);
+        border-color: var(--color-line);
+    }
+
+
+    /* PROFILE SUMMARY */
+
+    .profile-summary {
+        @apply flex items-center gap-5 border-b pb-7;
+        border-color: var(--color-line);
+    }
+
+    .profile-avatar {
+        @apply flex h-20 w-20 shrink-0 items-center justify-center rounded-full text-3xl font-semibold;
+        background-color: var(--color-walnut);
+        color: var(--color-paper-soft);
+        font-family: var(--font-display);
+    }
+
+    .profile-summary__details {
+        @apply min-w-0;
+    }
+
+    .profile-summary__details span {
+        @apply text-xs font-semibold tracking-[0.2em];
+        color: var(--color-olive);
+        font-family: var(--font-quicksand);
+    }
+
+    .profile-summary__details h2 {
+        @apply mt-1 text-2xl font-semibold break-words;
+        color: var(--color-ink);
+        font-family: var(--font-quicksand);
+    }
+
+    .profile-summary__details p {
+        @apply mt-1 break-all text-sm;
+        color: var(--color-walnut);
+        font-family: var(--font-quicksand);
+    }
+
+
+    /* PROFILE INFORMATION */
+
+    .profile-info-grid {
+        @apply grid grid-cols-1 gap-6 py-8 sm:grid-cols-2;
+    }
+
+    .profile-info {
+        @apply min-w-0;
+    }
+
+    .profile-info span {
+        @apply text-xs font-semibold uppercase tracking-wider;
+        color: var(--color-taupe);
+        font-family: var(--font-quicksand);
+    }
+
+    .profile-info p {
+        @apply mt-2 break-words text-sm font-medium;
+        color: var(--color-ink);
+        font-family: var(--font-quicksand);
+    }
+
+
+    /* FORM */
+
+    .profile-panel__heading {
+        @apply mb-8;
+    }
+
+    .profile-panel__heading h2 {
+        @apply text-xl font-semibold;
+        color: var(--color-ink);
+        font-family: var(--font-quicksand);
+    }
+
+    .profile-panel__heading p {
+        @apply mt-2 text-sm;
+        color: var(--color-walnut);
+        font-family: var(--font-quicksand);
+    }
+
+    .profile-form__section {
+        @apply border-t py-6;
+        border-color: var(--color-line);
+    }
+
+    .profile-form__section h3 {
+        @apply mb-5 text-base font-semibold;
+        color: var(--color-ink);
+        font-family: var(--font-quicksand);
+    }
+
+    .profile-form__hint {
+        @apply -mt-2 mb-5 text-xs leading-relaxed;
+        color: var(--color-taupe);
+        font-family: var(--font-quicksand);
+    }
+
+    .profile-form__grid {
+        @apply grid grid-cols-1 gap-5 sm:grid-cols-2;
+    }
+
+
+    /* FORM FIELDS */
+
+    .profile-field {
+        @apply flex min-w-0 flex-col gap-2;
+    }
+
+    .profile-field label {
+        @apply text-xs font-semibold;
+        color: var(--color-walnut);
+        font-family: var(--font-quicksand);
+    }
+
+    .profile-input {
+        @apply w-full min-w-0 rounded-lg border px-3 py-3 text-sm outline-none transition;
+        background-color: #FAF7F0;
+        border-color: var(--color-line);
+        color: var(--color-ink);
+        font-family: var(--font-quicksand);
+    }
+
+    .profile-input:focus {
+        @apply ring-2;
+        --tw-ring-color: var(--color-taupe);
+    }
+
+    .profile-field--readonly {
+        @apply justify-center;
+    }
+
+    .profile-field--readonly p {
+        @apply rounded-lg border px-3 py-3 text-sm;
+        background-color: var(--color-paper);
+        border-color: var(--color-line);
+        color: var(--color-walnut);
+        font-family: var(--font-quicksand);
+    }
+
+
+    /* BUTTONS */
+
+    .profile-actions {
+        @apply flex flex-wrap items-center gap-3 pt-5;
+    }
+
+    .profile-button {
+        @apply inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+        font-family: var(--font-quicksand);
+    }
+
+    .profile-button--primary {
+        background-color: var(--color-walnut);
+        color: var(--color-paper-soft);
+    }
+
+    .profile-button--primary:hover {
+        background-color: var(--color-terracotta);
+    }
+
+    .profile-button--secondary {
+        @apply border;
+        background-color: transparent;
+        border-color: var(--color-line);
+        color: var(--color-walnut);
+    }
+
+    .profile-button--secondary:hover {
+        background-color: var(--color-paper);
+    }
+
+
+    /* DANGER ZONE */
+
+    .profile-danger-zone {
+        @apply mt-8 rounded-2xl border p-6;
+        background-color: var(--color-paper-soft);
+        border-color: #D9B3A9;
+    }
+
+    .profile-danger-zone__heading h2 {
+        @apply text-base font-semibold;
+        color: #A33D32;
+        font-family: var(--font-quicksand);
+    }
+
+    .profile-danger-zone__heading p {
+        @apply mt-2 mb-5 max-w-xl text-sm leading-relaxed;
+        color: var(--color-walnut);
+        font-family: var(--font-quicksand);
+    }
+
+    .profile-button--danger {
+        @apply border;
+        background-color: transparent;
+        border-color: #D9B3A9;
+        color: #A33D32;
+    }
+
+    .profile-button--danger:hover {
+        background-color: #F5E5DF;
+    }
+
+    .profile-delete-form {
+        @apply border-t pt-5;
+        border-color: #D9B3A9;
+    }
+
+    .profile-delete-form .profile-field {
+        @apply max-w-md;
+    }
+
+
+    /* ERRORS AND LOADING */
+
+    .profile-state {
+        @apply rounded-xl border p-6 text-center text-sm;
+        background-color: var(--color-paper-soft);
+        border-color: var(--color-line);
+        color: var(--color-walnut);
+        font-family: var(--font-quicksand);
+    }
+
+    .profile-state--error,
+    .profile-error {
+        color: #A33D32;
+    }
+
+    .profile-error {
+        @apply mt-4 text-sm font-medium;
+        font-family: var(--font-quicksand);
+    }
+
+    
+    /* =========================
+       AUTH PAGES
+    ========================= */
+
+    .auth-page {
+        @apply min-h-[70svh] px-5 py-12 md:py-16;
+        background-color: var(--color-paper);
+    }
+
+    .auth-card {
+        @apply mx-auto grid w-full max-w-5xl overflow-hidden rounded-2xl border shadow-lg;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        border-color: var(--color-line);
+    }
+
+
+    /* AUTH PRESENTATION */
+
+    .auth-card__aside {
+        @apply relative flex min-h-[580px] flex-col justify-between overflow-hidden p-8 md:p-10;
+
+        background-color: var(--color-ink);
+
+        background-image:
+            linear-gradient(
+                180deg,
+                rgba(35, 25, 20, 0.65),
+                rgba(35, 25, 20, 0.85)
+            ),
+            url("/images/library-hero.jpg");
+
+        background-position: center;
+        background-size: cover;
+    }
+
+    .auth-card__brand {
+        @apply relative z-10 inline-block w-fit text-4xl transition;
+        color: var(--color-paper-soft);
+        font-family: var(--font-display);
+    }
+
+    .auth-card__brand:hover {
+        color: var(--color-taupe);
+    }
+
+    .auth-card__aside-content {
+        @apply relative z-10;
+    }
+
+    .auth-card__aside-content span {
+        @apply text-xs font-semibold uppercase tracking-[0.2em];
+        color: var(--color-taupe);
+        font-family: var(--font-quicksand);
+    }
+
+    .auth-card__aside-content h2 {
+        @apply mt-5 text-5xl leading-tight md:text-6xl;
+        color: var(--color-paper-soft);
+        font-family: var(--font-display);
+        font-weight: 400;
+    }
+
+    .auth-card__aside-content p {
+        @apply mt-5 max-w-sm text-sm leading-relaxed;
+        color: var(--color-paper);
+        font-family: var(--font-quicksand);
+    }
+
+    .auth-card__aside-note {
+        @apply relative z-10 text-xs font-medium tracking-[0.2em];
+        color: var(--color-taupe);
+        font-family: var(--font-quicksand);
+    }
+
+
+    /* AUTH CONTENT */
+
+    .auth-card__content {
+        @apply flex items-center justify-center p-6 sm:p-10 lg:p-12;
+        background-color: var(--color-paper-soft);
+    }
+
+    .auth-form-wrap {
+        @apply mx-auto w-full max-w-md;
+    }
+
+
+    /* AUTH HEADER */
+
+    .auth-header__eyebrow {
+        @apply text-xs font-semibold uppercase tracking-[0.2em];
+        color: var(--color-olive);
+        font-family: var(--font-quicksand);
+    }
+
+    .auth-header h1 {
+        @apply mt-3 text-5xl;
+        color: var(--color-ink);
+        font-family: var(--font-display);
+        font-weight: 400;
+    }
+
+    .auth-header p {
+        @apply mt-3 text-sm leading-relaxed;
+        color: var(--color-walnut);
+        font-family: var(--font-quicksand);
+    }
+
+
+    /* AUTH FORM */
+
+    .auth-form {
+        @apply mt-8 flex flex-col gap-5;
+    }
+
+    .auth-field {
+        @apply flex min-w-0 flex-col gap-2;
+    }
+
+    .auth-field label {
+        @apply text-xs font-semibold;
+        color: var(--color-walnut);
+        font-family: var(--font-quicksand);
+    }
+
+    .auth-input {
+        @apply w-full min-w-0 rounded-lg border px-4 py-3 text-sm outline-none transition;
+        background-color: #FAF7F0;
+        border-color: var(--color-line);
+        color: var(--color-ink);
+        font-family: var(--font-quicksand);
+        color-scheme: light;
+    }
+
+    .auth-input::placeholder {
+        color: var(--color-taupe);
+    }
+
+    .auth-input:focus {
+        @apply ring-2;
+        --tw-ring-color: var(--color-taupe);
+    }
+
+    .auth-input[aria-invalid="true"] {
+        border-color: #A33D32;
+    }
+
+    .auth-field__error {
+        @apply text-xs;
+        color: #A33D32;
+        font-family: var(--font-quicksand);
+    }
+
+
+    /* AUTH BUTTON */
+
+    .auth-submit {
+        @apply mt-2 w-full rounded-lg px-5 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+        background-color: var(--color-walnut);
+        color: var(--color-paper-soft);
+        font-family: var(--font-quicksand);
+    }
+
+    .auth-submit:hover:not(:disabled) {
+        background-color: var(--color-terracotta);
+    }
+
+
+    /* AUTH MESSAGES */
+
+    .auth-form__error {
+        @apply rounded-lg border px-4 py-3 text-sm;
+        background-color: #F5E5DF;
+        border-color: #D9B3A9;
+        color: #A33D32;
+        font-family: var(--font-quicksand);
+    }
+
+
+    /* AUTH SWITCH */
+
+    .auth-switch {
+        @apply mt-8 text-center text-sm leading-relaxed;
+        color: var(--color-walnut);
+        font-family: var(--font-quicksand);
+    }
+
+    .auth-switch a {
+        @apply font-semibold underline underline-offset-4 transition;
+        color: var(--color-terracotta);
+    }
+
+    .auth-switch a:hover {
+        color: var(--color-ink);
+    }
+
+
+    /* RESPONSIVE */
+
+    @media (max-width: 767px) {
+
+        .auth-card {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .auth-card__aside {
+            min-height: 270px;
+            @apply p-6;
+        }
+
+        .auth-card__aside-content h2 {
+            @apply mt-3 text-4xl;
+        }
+
+        .auth-card__aside-content p {
+            @apply mt-2 text-xs;
+        }
+
+        .auth-card__aside-note {
+            @apply mt-5;
+        }
+
+        .auth-card__content {
+            @apply p-6;
+        }
+    }
+
+
+    /* =========================
+       BOOK PAGE
+    ========================= */
+
+    .book-page {
+        @apply min-h-[70svh] px-5 py-12 md:py-16;
+        background-color: var(--color-paper);
+    }
+
+    .book-container {
+        @apply mx-auto max-w-6xl;
+    }
+
+    .book-page__back {
+        @apply mb-8 inline-block text-sm font-medium transition;
+        color: var(--color-walnut);
+        font-family: var(--font-quicksand);
+    }
+
+    .book-page__back:hover {
+        color: var(--color-terracotta);
+    }
+
+    .book-page__state {
+        @apply rounded-xl border p-8 text-center text-sm;
+        background-color: var(--color-paper-soft);
+        border-color: var(--color-line);
+        color: var(--color-walnut);
+        font-family: var(--font-quicksand);
+    }
+
+    .book-page__state--error {
+        color: #A33D32;
+    }
+
+
+    /* =========================
+       BOOK READER
+    ========================= */
+
+    .book-reader {
+        @apply mt-10 rounded-2xl border p-5 shadow-sm md:p-7;
+        background-color: var(--color-paper-soft);
+        border-color: var(--color-line);
+    }
+
+
+    /* READER HEADER */
+
+    .book-reader__header {
+        @apply mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center;
+    }
+
+    .book-reader__eyebrow {
+        @apply text-xs font-semibold uppercase tracking-[0.25em];
+        color: var(--color-olive);
+        font-family: var(--font-quicksand);
+    }
+
+    .book-reader__header h2 {
+        @apply mt-2 text-3xl;
+        color: var(--color-ink);
+        font-family: var(--font-display);
+        font-weight: 400;
+    }
+
+    .book-reader__header p {
+        @apply mt-2 text-sm leading-relaxed;
+        color: var(--color-walnut);
+        font-family: var(--font-quicksand);
+    }
+
+
+    /* EXTERNAL LINK */
+
+    .book-reader__external {
+        @apply shrink-0 text-xs font-semibold underline underline-offset-4 transition;
+        color: var(--color-terracotta);
+        font-family: var(--font-quicksand);
+    }
+
+    .book-reader__external:hover {
+        color: var(--color-ink);
+    }
+
+
+    /* READER FRAME */
+
+    .book-reader__viewport {
+        @apply overflow-hidden rounded-xl border shadow-inner;
+        background-color: #383838;
+        border-color: var(--color-line);
+    }
+
+    .book-reader__iframe {
+        display: block;
+        width: 100%;
+        height: clamp(480px, 78svh, 850px);
+        border: none;
+        background-color: #383838;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 639px) {
+
+        .book-reader {
+            @apply p-4;
+        }
+
+        .book-reader__header h2 {
+            @apply text-2xl;
+        }
+
+        .book-reader__iframe {
+            height: 65svh;
+            min-height: 420px;
+        }
+
+    }
+
+
+    /* =========================
+       BOOK DETAIL LAYOUT
+    ========================= */
+
+    .book-detail {
+        @apply grid grid-cols-1 items-start gap-10 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-14;
+    }
+
+
+    /* =========================
+       BOOK COVER
+    ========================= */
+
+    .book-detail__cover-column {
+        @apply mx-auto w-full max-w-[260px] lg:mx-0;
+    }
+
+    .book-detail__cover-wrapper {
+        @apply overflow-hidden rounded-xl shadow-lg;
+        background-color: var(--color-paper-soft);
+    }
+
+    .book-detail__cover-image {
+        @apply block aspect-[2/3] h-auto w-full rounded-xl object-cover;
+    }
+
+    .book-detail__source {
+        @apply mt-4 block text-center text-xs font-medium transition;
+        color: var(--color-taupe);
+        font-family: var(--font-quicksand);
+    }
+
+    .book-detail__source:hover {
+        color: var(--color-terracotta);
+    }
+
+
+    /* =========================
+       BOOK INFORMATION
+    ========================= */
+
+    .book-detail__content {
+        @apply min-w-0;
+    }
+
+    .book-detail__header {
+        @apply border-b pb-6;
+        border-color: var(--color-line);
+    }
+
+    .book-detail__eyebrow {
+        @apply text-xs font-semibold uppercase tracking-[0.25em];
+        color: var(--color-olive);
+        font-family: var(--font-quicksand);
+    }
+
+    .book-detail__title {
+        @apply mt-3 text-3xl font-semibold leading-tight sm:text-4xl;
+        color: var(--color-ink);
+        font-family: var(--font-quicksand);
+    }
+
+    .book-detail__subtitle {
+        @apply mt-3 text-base font-normal leading-relaxed;
+        color: var(--color-walnut);
+        font-family: var(--font-quicksand);
+    }
+
+
+    /* =========================
+       BOOK METADATA
+    ========================= */
+
+    .book-detail__metadata {
+        @apply grid grid-cols-1 gap-5 border-b py-6 sm:grid-cols-2;
+        border-color: var(--color-line);
+    }
+
+    .book-detail__metadata span {
+        @apply text-xs font-semibold uppercase tracking-wider;
+        color: var(--color-taupe);
+        font-family: var(--font-quicksand);
+    }
+
+    .book-detail__metadata p {
+        @apply mt-2 text-sm leading-relaxed;
+        color: var(--color-ink);
+        font-family: var(--font-quicksand);
+    }
+
+
+    /* =========================
+       BOOK SUBJECTS
+    ========================= */
+
+    .book-detail__subjects {
+        @apply border-b py-6;
+        border-color: var(--color-line);
+    }
+
+    .book-detail__subjects h3 {
+        @apply mb-4 text-sm font-semibold;
+        color: var(--color-ink);
+        font-family: var(--font-quicksand);
+    }
+
+    .book-detail__tags {
+        @apply flex flex-wrap gap-2;
+    }
+
+    .book-detail__tags span {
+        @apply rounded-full border px-3 py-2 text-xs;
+        background-color: var(--color-paper-soft);
+        border-color: var(--color-line);
+        color: var(--color-walnut);
+        font-family: var(--font-quicksand);
+    }
+
+
+    /* =========================
+       BOOK DESCRIPTION
+    ========================= */
+
+    .book-description {
+        @apply py-7;
+    }
+
+    .book-description h2 {
+        @apply mb-4 text-xl font-semibold;
+        color: var(--color-ink);
+        font-family: var(--font-quicksand);
+    }
+
+    .book-description p {
+        @apply text-sm leading-8;
+        color: var(--color-walnut);
+        font-family: var(--font-quicksand);
+        white-space: pre-line;
+    }
+
+
+    /* =========================
+       PERSONAL LIBRARY
+    ========================= */
+
+    .book-library {
+        @apply mt-4 rounded-2xl border p-5 sm:p-6;
+        background-color: var(--color-paper-soft);
+        border-color: var(--color-line);
+    }
+
+    .book-library__header {
+        @apply mb-5 border-b pb-4;
+        border-color: var(--color-line);
+    }
+
+    .book-library__header span {
+        @apply text-xs font-semibold tracking-[0.2em];
+        color: var(--color-olive);
+        font-family: var(--font-quicksand);
+    }
+
+    .book-library__header h2 {
+        @apply mt-2 text-2xl font-semibold;
+        color: var(--color-ink);
+        font-family: var(--font-quicksand);
+    }
+
+    .book-library__empty {
+        @apply flex flex-col items-start gap-4;
+    }
+
+    .book-library__empty p,
+    .book-library__message {
+        @apply text-sm leading-relaxed;
+        color: var(--color-walnut);
+        font-family: var(--font-quicksand);
+    }
+
+    .book-library__success {
+        @apply mb-2 text-sm font-medium;
+        color: var(--color-olive);
+        font-family: var(--font-quicksand);
+    }
+
+
+    /* =========================
+       LIBRARY FIELDS
+    ========================= */
+
+    .book-library__fields {
+        @apply grid grid-cols-1 gap-5 sm:grid-cols-2;
+    }
+
+    .book-library__field {
+        @apply flex min-w-0 flex-col gap-2;
+    }
+
+    .book-library__field label {
+        @apply text-xs font-semibold;
+        color: var(--color-walnut);
+        font-family: var(--font-quicksand);
+    }
+
+    .book-library__field input,
+    .book-library__field select,
+    .book-library__field textarea {
+        @apply w-full min-w-0 rounded-lg border px-3 py-3 text-sm outline-none transition;
+        background-color: #FAF7F0;
+        border-color: var(--color-line);
+        color: var(--color-ink);
+        font-family: var(--font-quicksand);
+    }
+
+    .book-library__field input:focus,
+    .book-library__field select:focus,
+    .book-library__field textarea:focus {
+        @apply ring-2;
+        --tw-ring-color: var(--color-taupe);
+    }
+
+    .book-library__field--notes {
+        grid-column: 1 / -1;
+    }
+
+    .book-library__field textarea {
+        @apply min-h-28 resize-y leading-relaxed;
+    }
+
+    .book-library__field textarea::placeholder {
+        color: var(--color-taupe);
+    }
+
+
+    /* =========================
+       LIBRARY BUTTON
+    ========================= */
+
+    .book-library__button {
+        @apply inline-flex items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+        background-color: var(--color-walnut);
+        color: var(--color-paper-soft);
+        font-family: var(--font-quicksand);
+    }
+
+    .book-library__button:hover:not(:disabled) {
+        background-color: var(--color-terracotta);
+    }
+
+    .book-library__error {
+        @apply text-sm font-medium;
+        color: #A33D32;
+        font-family: var(--font-quicksand);
+    }
+
+
+    /* =========================
+       RESPONSIVE
+    ========================= */
+
+    @media (max-width: 1023px) {
+
+        .book-detail__cover-column {
+            @apply max-w-[220px];
+        }
+
+    }
+
+    @media (max-width: 639px) {
+
+        .book-page {
+            @apply py-8;
+        }
+
+        .book-detail {
+            @apply gap-8;
+        }
+
+        .book-detail__title {
+            @apply text-2xl;
+        }
+
+        .book-detail__cover-column {
+            @apply max-w-[180px];
+        }
+
     }
 
 }

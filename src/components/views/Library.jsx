@@ -71,94 +71,225 @@ export default function Library(){
 
 
     return(
-        <main>
-            <h1>Mi biblioteca</h1>
+        <main className="library-page">
+
+            <div className="library-container">
+
+                {/* CABECERA */}
+
+                <header className="library-header">
+
+                    <div>
+                        <span className="library-header__eyebrow">
+                            TU ESPACIO DE LECTURA
+                        </span>
+
+                        <h1 className="library-header__title">
+                            Mi biblioteca
+                        </h1>
+
+                        <p className="library-header__subtitle">
+                            Todos tus libros, reunidos en un solo lugar.
+                        </p>
+                    </div>
+
+                    {!loading && !error && books.length > 0 && (
+                        <div className="library-header__count">
+                            <span>{books.length}</span>
+                            <p>
+                                {books.length === 1 ? "libro guardado" : "libros guardados"}
+                            </p>
+                        </div>
+                    )}
+
+                </header>
 
 
-            {loading && <p>Cargando biblioteca...</p>}
-            {error && <p>{error}</p>}
+                {/* ESTADOS */}
 
-            {!loading && !error && books.length === 0 && (
-                <p>Tu biblioteca está vacía</p>
-            )}
+                {loading && (
+                    <p className="library-state">
+                        Cargando tu biblioteca...
+                    </p>
+                )}
 
-            {!loading && books.length > 0 && (
-                <section>
-                    {books.map((book)=>(
-                        <article key={book._id}>
-                            <button
-                            onClick={()=>{handleDeleteBooks(book._id)}}
-                            >Eliminar</button>
+                {error && (
+                    <p className="library-state library-state--error" role="alert">
+                        {error}
+                    </p>
+                )}
 
-                            <BookCover
-                                key={book.coverId || book._id}
-                                coverId={book.coverId}
-                                title={book.title}
-                                imageTitle={book.title}
-                                size="M"
-                                className="w-24 rounded-lg object-cover"
-                            />
-                            <h2>{book.title}</h2>
+                {!loading && !error && books.length === 0 && (
+                    <div className="library-empty">
+                        <h2>Tu biblioteca está vacía</h2>
+                        <p>
+                            Todavía no agregaste ningún libro.
+                            Explora el catálogo y encuentra tu próxima lectura.
+                        </p>
+                    </div>
+                )}
 
-                            <p>Autor/a: {book.author.join(",") || "Desconocido"}</p>
+                {/* LIBROS */}
 
-                            <label htmlFor={`status-${book._id}`}>
-                                <p>Estado: </p>
-                            </label>
-                            <select 
-                            id={`status-${book._id}`}
-                            value={book.status}
-                            onChange={(e)=> handleUpdateBooks(book._id, "status" ,e.target.value )}>
-                                <option value="Por leer">Por leer</option>
-                                <option value="Leyendo">Leyendo</option>
-                                <option value="Leído">Leído</option>
-                                <option value="Abandonado">Abandonado</option>
-                                <option value="En pausa">En pausa</option>                                
-                            </select>
+                {!loading && books.length > 0 && (
+                    <section className="library-grid" aria-label="Mis libros">
 
-                            <label htmlFor={`rating-${book._id}`}>
-                                <p>Puntuación</p>
-                            </label>
-                                <input type="number" 
-                                id={`rating-${book._id}`}
-                                defaultValue={book.rating ?? ""}
-                                min="0"
-                                max="10"
-                                step="1"
-                                onBlur={(e)=>{
-                                    const newRating = e.target.value === "" ? null : Number(e.target.value);
+                        {books.map((book) => (
 
-                                    const invalidRating = !Number.isInteger(newRating) || newRating < 0 || newRating > 10 
+                            <article className="library-card" key={book._id}>
 
-                                    if(invalidRating){
-                                        e.target.value = book.rating ?? 0;
-                                        return;
-                                    }
+                                {/* INFORMACION DEL LIBRO */}
 
-                                    if(newRating !== book.rating){
-                                        handleUpdateBooks(book._id, "rating", newRating)
-                                    }
-                                }}/>
-                            
-                            <label htmlFor={`notes-${book._id}`}>
-                                <p>Nota personal</p>
-                            </label>
-                            <textarea 
-                            id={`notes-${book._id}`}
-                            defaultValue={book.notes ?? ""}
-                            onBlur={(e)=>{
-                                const newNotes = e.target.value;
-                                if (newNotes !== book.notes ?? "" )
-                                {
-                                    handleUpdateBooks(book._id, "notes", newNotes)
-                                }
-                            }}
-                            ></textarea>
+                                <div className="library-card__summary">
 
-                        </article>
-                    ))}
-                </section>
-            )}
+                                    <div className="library-card__cover">
+                                        <BookCover
+                                            coverId={book.coverId}
+                                            title={book.title}
+                                            imageTitle={book.title}
+                                            size="M"
+                                            className="library-card__cover-image"
+                                        />
+                                    </div>
+
+                                    <div className="library-card__details">
+
+                                        <div className="library-card__title-row">
+
+                                            <h2 className="library-card__title">
+                                                {book.title}
+                                            </h2>
+
+                                            <button
+                                                type="button"
+                                                className="library-card__delete"
+                                                aria-label={`Eliminar ${book.title}`}
+                                                onClick={() => handleDeleteBooks(book._id)}
+                                            >
+                                                Eliminar
+                                            </button>
+
+                                        </div>
+
+                                        <p className="library-card__author">
+                                            {book.author.join(", ") || "Autor desconocido"}
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                                {/* CONTROLES */}
+
+                                <div className="library-card__fields">
+
+                                    <div className="library-field">
+
+                                        <label htmlFor={`status-${book._id}`}>
+                                            Estado de lectura
+                                        </label>
+
+                                        <select
+                                            id={`status-${book._id}`}
+                                            className="library-field__input"
+                                            value={book.status}
+                                            onChange={(e) =>
+                                                handleUpdateBooks(
+                                                    book._id,
+                                                    "status",
+                                                    e.target.value
+                                                )
+                                            }
+                                        >
+                                            <option value="Por leer">Por leer</option>
+                                            <option value="Leyendo">Leyendo</option>
+                                            <option value="Leído">Leído</option>
+                                            <option value="Abandonado">Abandonado</option>
+                                            <option value="En pausa">En pausa</option>
+                                        </select>
+
+                                    </div>
+
+
+                                    <div className="library-field">
+
+                                        <label htmlFor={`rating-${book._id}`}>
+                                            Puntuación
+                                        </label>
+
+                                        <input
+                                            type="number"
+                                            id={`rating-${book._id}`}
+                                            className="library-field__input"
+                                            defaultValue={book.rating ?? ""}
+                                            min="0"
+                                            max="10"
+                                            step="1"
+                                            placeholder="0 - 10"
+                                            onBlur={(e) => {
+
+                                                const newRating = e.target.value === ""
+                                                    ? null
+                                                    : Number(e.target.value);
+
+                                                const invalidRating =
+                                                    newRating !== null &&
+                                                    (!Number.isInteger(newRating) ||
+                                                        newRating < 0 ||
+                                                        newRating > 10);
+
+                                                if (invalidRating) {
+                                                    e.target.value = book.rating ?? "";
+                                                    return;
+                                                }
+
+                                                if (newRating !== (book.rating ?? null)) {
+                                                    handleUpdateBooks(
+                                                        book._id,
+                                                        "rating",
+                                                        newRating
+                                                    );
+                                                }
+                                            }}
+                                        />
+
+                                    </div>
+
+
+                                    <div className="library-field library-field--notes">
+
+                                        <label htmlFor={`notes-${book._id}`}>
+                                            Notas personales
+                                        </label>
+
+                                        <textarea
+                                            id={`notes-${book._id}`}
+                                            className="library-field__input library-field__textarea"
+                                            defaultValue={book.notes ?? ""}
+                                            placeholder="Que piensas de este libro?"
+                                            onBlur={(e) => {
+                                                const newNotes = e.target.value;
+                                                const currentNotes = book.notes ?? "";
+
+                                                if (newNotes !== currentNotes) {
+                                                    handleUpdateBooks(
+                                                        book._id,
+                                                        "notes",
+                                                        newNotes
+                                                    );
+                                                }
+                                            }}
+                                        />
+                                    </div>
+                                </div>
+                            </article>
+                        ))}
+                    </section>
+                )}
+
+            </div>
+
         </main>
     )
 }

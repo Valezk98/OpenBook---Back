@@ -38,7 +38,8 @@ export const userRegister = async (req,res)=>{
         const token = jwt.sign(
             {
                 email: newUser.email,
-                userId: newUser._id
+                userId: newUser._id,
+                role: newUser.role
             },
             process.env.JWT_SECRET,
             { expiresIn: "1d" }
@@ -85,7 +86,8 @@ export const userLogin = async(req,res)=>{
             { 
                 name: userExist.name,
                 email: userExist.email,
-                userId: userExist._id 
+                userId: userExist._id,
+                role: userExist.role 
             },
             process.env.JWT_SECRET,
             { expiresIn: '1d'}
