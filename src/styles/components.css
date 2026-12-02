@@ -28,6 +28,12 @@
         font-family: var(--font-quicksand);    
     }
 
+    .book-card__year {
+        @apply mt-1 text-sm;
+        color: var(--color-taupe);
+        font-family: var(--font-quicksand);
+    }
+
     .book-card__actions{
         @apply flex items-center mt-4 gap-6 justify-between
     }
@@ -39,6 +45,7 @@
 
     .book-card__availability {
         @apply mt-4 flex flex-col gap-2 rounded-lg border px-3 py-3;
+        border-color: #D2C4AF;
         font-family: var(--font-quicksand);
     }
 
@@ -111,6 +118,18 @@
 
     .btn-primary:hover {
         background-color: var(--color-terracotta);
+    }
+
+    .btn-secondary {
+        @apply rounded-lg border px-4 py-2 font-medium transition;
+        background-color: transparent;
+        border-color: var(--color-line);
+        color: var(--color-walnut);
+    }
+
+    .btn-secondary:hover {
+        background-color: var(--color-paper);
+        color: var(--color-ink);
     }
 
 

@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { Link } from "react-router-dom";
 import { AuthContext } from "../../context/AuthContext";
+import ThemeToggle from "./ThemeToggle.jsx";
 
 export default function Navbar() {
   const { user, logout } = useContext(AuthContext);
@@ -12,6 +13,8 @@ export default function Navbar() {
 
 
         <div className="site-nav__links">
+
+          <ThemeToggle />
 
           {user?.role === "admin" && (
             <Link to="/admin" className="site-nav__link">

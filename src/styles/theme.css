@@ -19,3 +19,50 @@
     --font-quicksand: "Quicksand", sans-serif;
     --font-display: "Great Vibes", cursive;
 }
+
+.dark {
+    --color-paper: #241c17;
+    --color-paper-soft: #30251e;
+    --color-ink: #f1e9dc;
+    --color-walnut: #d6c6b2;
+    --color-line: #4a3a2f;
+}
+
+.dark,
+.dark body,
+.dark #root {
+    background-color: #1a1410;
+}
+
+.dark .site-nav,
+.dark .site-footer__inner,
+.dark .site-footer__brand,
+.dark .home-hero__title,
+.dark .home-hero__subtitle,
+.dark .home-hero__hint,
+.dark .home-hero__scroll,
+.dark .library-header__title,
+.dark .library-header__subtitle,
+.dark .profile-header__title,
+.dark .profile-header__subtitle,
+.dark .auth-card__brand,
+.dark .auth-card__aside-content h2,
+.dark .auth-card__aside-content p {
+    color: #f1e9dc;
+}
+
+.dark .home-hero,
+.dark .library-page,
+.dark .profile-page,
+.dark .auth-card__aside {
+    background-color: #1a1410;
+}
+
+.dark .profile-input,
+.dark .auth-input,
+.dark .library-field__input,
+.dark .book-library__field input,
+.dark .book-library__field select,
+.dark .book-library__field textarea {
+    background-color: #30251e;
+}
