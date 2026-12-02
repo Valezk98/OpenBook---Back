@@ -4,11 +4,28 @@ import book from "../model/bookModel.mjs";
 
 export const getBooks = async (req, res) => {
     try {
-        const books = await book.find({
-            userId: req.user.userId
-        })
+        // paginación
+        const page = Math.max((Number(req.query.page || 1, 1)))
+        const limit = 4
 
-        return res.status(200).json(books)
+        //filtro para obtener solo los libros del usuario
+        const filter = { userId: req.user.userId }
+
+        //obtener todos los libros del usuario y la cantidad total
+        const totalBooks = await book.countDocuments(filter)
+
+        //calcular la cantidad total de las paginas
+        const totalPages = Math.ceil(totalBooks / limit)
+
+        //la pagina actual (no puede ser mayor a la cantidad de paginas totales)
+        const currentPage = Math.min(page, Math.max(totalPages, 1))
+        //calculo de los libros a saltar para la paginación
+        const skip = (currentPage -1) * limit
+
+        //obtiene un objeto con los libros del usuario y la paginación
+        const books = await book.find(filter).sort({_id: -1}).skip(skip).limit(limit)
+
+        return res.status(200).json({books, pagination: { totalBooks, totalPages, limit, currentPage }})
     } catch (error) {
         res.status(500).json({ message: "Error al obtener los libros: ", error})
     }
