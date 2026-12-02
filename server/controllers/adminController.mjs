@@ -4,17 +4,42 @@ import user from "../model/userModel.mjs";
 
 //obtener todos los usuarios
 
-export const getUsers = async (req,res)=>{
+export const getUsers = async (req, res) => {
     try {
-        const users = await user.find().select("_id name email role").sort(({name: 1}))
+        const page = Math.max(parseInt(req.query.page) || 1, 1);
+        const limit = 10;
+        const skip = (page - 1) * limit;
 
-        res.status(200).json({ users })
+        const [users, totalUsers, adminCount, regularCount] = await Promise.all([
+            user.find().select("_id name email role").sort({ name: 1 }).skip(skip).limit(limit),
+
+            user.countDocuments(),
+            user.countDocuments({ role: "admin" }),
+            user.countDocuments({ role: "user" })
+        ]);
+
+        res.status(200).json({
+            users,
+            pagination: {
+                currentPage: page,
+                limit,
+                totalUsers,
+                totalPages: Math.ceil(totalUsers / limit)
+            },
+            stats: {
+                adminCount,
+                regularCount
+            }
+        });
 
     } catch (error) {
-        console.error(error)
-        res.status(500).json({ message : 'Error interno del servidor: ', error: error.message})
+        console.error(error);
+
+        res.status(500).json({
+            message: "No se pudieron obtener los usuarios"
+        });
     }
-}
+};
 
 //obtener la biblioteca de un usuario
 

@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import BookCover from "./BookCover";
 
 export default function BookCard({ book, onAddBook }) {

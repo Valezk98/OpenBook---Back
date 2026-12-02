@@ -1,4 +1,4 @@
-import { Outlet } from "react-router-dom";
+import { Outlet } from "react-router";
 import Navbar from "./Nav.jsx";
 import Footer from "./Footer.jsx";
 import { ToastContainer } from "react-toastify";

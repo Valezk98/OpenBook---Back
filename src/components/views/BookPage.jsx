@@ -1,7 +1,7 @@
 
 import getBookDetails from "../../api/openL.js";
 import { useState, useEffect, useContext } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "react-router";
 import { AuthContext } from "../../context/AuthContext.jsx";
 import addBook, { getBooks, updateBook } from "../../api/books.js";
 import BookCover from "../BookCover.jsx";

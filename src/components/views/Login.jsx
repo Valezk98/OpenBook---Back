@@ -3,7 +3,7 @@ import { useState, useContext } from "react";
 import axios from "axios";
 import { useForm } from "react-hook-form";
 import { AuthContext } from "../../context/AuthContext";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link } from "react-router";
 
 export default function Login() {
 

@@ -1,6 +1,6 @@
 import { useContext, useState, useEffect } from "react";
 import { AuthContext } from "../../context/AuthContext";
-import { getAdminUsers, getAdminUserBooks, deleteAdminUsers } from "../../api/admin";
+import { getAdminUsers, getAdminUserBooks, deleteAdminUser } from "../../api/admin";
 import BookCover from "../BookCover";
 
 export default function Admin(){
@@ -19,15 +19,38 @@ export default function Admin(){
     
     const [feedback, setFeedback] = useState("")
 
+    const [page, setPage] = useState(1)
+    const [refresh, setRefresh] = useState(0)
+    const [pagination, setPagination] = useState({
+        currentPage: 1,
+        totalPages: 0,
+        totalUsers: 0
+    })
+    const [stats, setStats] = useState({
+        adminCount: 0,
+        regularCount: 0
+    })
+
     const isAdmin = user?.role ==="admin"
+
+    const isCurrentUser = (item) => {
+    const currentUserId = user?.id ?? user?._id;
+
+    return String(item._id) === String(currentUserId);
+};
 
     //obtener todos los usuarios
     useEffect(()=>{
         const loadUsers = async() =>{
             try {
-                const result = await getAdminUsers(token);
+                setLoading(true)
+                setError("")
 
-                setUsers(result);
+                const result = await getAdminUsers(token, page);
+
+                setUsers(result.users);
+                setPagination(result.pagination);
+                setStats(result.stats);
             } catch (error) {
                 console.error(error);
                 setError("Error al obtener los usuarios");
@@ -42,7 +65,7 @@ export default function Admin(){
         } else {
             setLoading(false)
         }
-    },[token, isAdmin]);
+    },[token, isAdmin, page, refresh]);
 
 
     //handler para consultar la biblioteca de un usuario
@@ -55,7 +78,7 @@ export default function Admin(){
         setLoadingBooks(true)
 
         try {
-            const result = await getAdminUserBooks(selectedUser._id, token)
+            const result = await getAdminUserBooks(token, selectedUser._id)
 
             setSelectedBooks(result.books)
         } catch (error) {
@@ -68,44 +91,49 @@ export default function Admin(){
 
     //handler para eliminar un usuario
 
-    const handleDeleteUser = async(userId) =>{
+        const handleDeleteUser = async (selected) => {
 
         const confirmed = window.confirm(
-            `¿Eliminar la cuenta de ${selectedUser.name} y todos sus libros? Esta acción es irreversible.`
+            `¿Eliminar la cuenta de ${selected.name} y todos sus libros? Esta acción es irreversible.`
         );
 
         if (!confirmed) return;
 
         setFeedback("");
         setError("");
-        
+
         try {
-            await deleteAdminUsers(userId);
 
-            setUsers(prevUsers => prevUsers.filter(user => user._id !== selectedUser._id));
+            await deleteAdminUser(token, selected._id);
 
-            if (selectedUser?._id === selectedUser._id) {
+            //Actualizar la lista
+            setUsers(prevUsers =>
+                prevUsers.filter(item => item._id !== selected._id)
+            );
+            //Limpiar la selección si el usuario eliminado estaba seleccionado
+            if (selectedUser?._id === selected._id) {
                 setSelectedUser(null);
                 setSelectedBooks([]);
             }
 
+            //Si se borra el ultimo usuario de la pagina retrocede una
+            if(users.length === 1 && page > 1){
+                setPage(current => current - 1)
+            }
+
             setFeedback(
-                `La cuenta de ${selectedUser.name} fue eliminada correctamente`
+                `La cuenta de ${selected.name} fue eliminada correctamente`
             );
+            // Volver a consultar estadísticas y usuarios
+            setRefresh(prev => prev + 1);
         } catch (error) {
+
             console.error(error);
-            setError("Error al eliminar")
+            setError(
+                error.response?.data?.message || "Error al eliminar usuario"
+            );
         }
     };
-
-    // Estadísticas
-    const adminCount = users.filter(
-        user => user.role === "admin"
-    ).length;
-
-    const regularCount = users.filter(
-        user => user.role === "user"
-    ).length
 
     if (!isAdmin) {
         return (
@@ -140,7 +168,6 @@ export default function Admin(){
                         </p>
                     </div>
 
-
                 </header>
 
 
@@ -153,7 +180,7 @@ export default function Admin(){
                             Usuarios registrados
                         </span>
 
-                        <strong>{users.length}</strong>
+                        <strong>{pagination.totalUsers}</strong>
 
                         <span className="admin-stat__caption">
                             Total de cuentas
@@ -166,7 +193,7 @@ export default function Admin(){
                             Administradores
                         </span>
 
-                        <strong>{adminCount}</strong>
+                        <strong>{stats.adminCount}</strong>
 
                         <span className="admin-stat__caption">
                             Cuentas administrativas
@@ -179,7 +206,7 @@ export default function Admin(){
                             Usuarios normales
                         </span>
 
-                        <strong>{regularCount}</strong>
+                        <strong>{stats.regularCount}</strong>
 
                         <span className="admin-stat__caption">
                             Cuentas de lectura
@@ -204,7 +231,7 @@ export default function Admin(){
                         </div>
 
                         <span className="admin-counter">
-                            {users.length} usuarios
+                            {pagination.totalUsers} usuarios
                         </span>
 
                     </div>
@@ -239,33 +266,31 @@ export default function Admin(){
 
 
                     {!loading && users.length > 0 && (
-                        <div className="admin-table-wrapper">
+                        <>
 
-                            <table className="admin-table">
+                            <div className="admin-table-wrapper">
 
-                                <thead>
-                                    <tr>
-                                        <th>Usuario</th>
-                                        <th>Correo electrónico</th>
-                                        <th>Rol</th>
-                                        <th>Acciones</th>
-                                    </tr>
-                                </thead>
+                                <table className="admin-table">
+
+                                    <thead>
+                                        <tr>
+                                            <th>Usuario</th>
+                                            <th>Correo electrónico</th>
+                                            <th>Rol</th>
+                                            <th>Acciones</th>
+                                        </tr>
+                                    </thead>
 
 
-                                <tbody>
+                                    <tbody>
 
-                                    {users.map((item) => {
+                                        {users.map((item) => (
 
-                                        const isCurrentUser =
-                                            item._id === user.id ||
-                                            item._id === user._id;
-
-                                        return (
                                             <tr key={item._id}>
 
                                                 <td>
                                                     <div className="admin-user">
+
                                                         <div className="admin-user__avatar">
                                                             {item.name.charAt(0).toUpperCase()}
                                                         </div>
@@ -273,6 +298,7 @@ export default function Admin(){
                                                         <span>
                                                             {item.name}
                                                         </span>
+
                                                     </div>
                                                 </td>
 
@@ -297,7 +323,7 @@ export default function Admin(){
                                                         <button
                                                             type="button"
                                                             className="admin-button admin-button--view"
-                                                            onClick={() => handleViewBooks(item)}
+                                                            onClick={() => handleViewUserBooks(item)}
                                                         >
                                                             Ver biblioteca
                                                         </button>
@@ -306,9 +332,9 @@ export default function Admin(){
                                                         <button
                                                             type="button"
                                                             className="admin-button admin-button--delete"
-                                                            disabled={isCurrentUser}
+                                                            disabled={isCurrentUser(item)}
                                                             title={
-                                                                isCurrentUser
+                                                                isCurrentUser(item)
                                                                     ? "No puedes eliminar tu propia cuenta"
                                                                     : "Eliminar usuario"
                                                             }
@@ -321,14 +347,47 @@ export default function Admin(){
                                                 </td>
 
                                             </tr>
-                                        );
-                                    })}
 
-                                </tbody>
+                                        ))}
 
-                            </table>
+                                    </tbody>
 
-                        </div>
+                                </table>
+
+                            </div>
+
+
+                            {/* Controles de paginación */}
+
+                            {pagination.totalPages > 1 && (
+
+                                <div className="admin-pagination">
+
+                                    <button
+                                        type="button"
+                                        disabled={page === 1 || loading}
+                                        onClick={() => setPage(current => current - 1)}
+                                    >
+                                        Anterior
+                                    </button>
+
+                                    <span>
+                                        Página {pagination.currentPage} de {pagination.totalPages}
+                                    </span>
+
+                                    <button
+                                        type="button"
+                                        disabled={page >= pagination.totalPages || loading}
+                                        onClick={() => setPage(current => current + 1)}
+                                    >
+                                        Siguiente
+                                    </button>
+
+                                </div>
+
+                            )}
+
+                        </>
                     )}
 
                 </section>

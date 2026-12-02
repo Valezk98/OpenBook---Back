@@ -2,7 +2,7 @@
 import { AuthContext } from "../../context/AuthContext.jsx";
 import { useState, useEffect, useContext } from "react";
 import { getProfile, updateProfile, deleteProfile } from "../../api/users.js";
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router";
 
 export default function Profile() {
 
