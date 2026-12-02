@@ -7,6 +7,8 @@ import Library from './components/views/Library.jsx'
 import { Route, Routes } from 'react-router-dom'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import Layout from './components/layout/Layout.jsx'
+import Admin from './components/views/Admin.jsx'
+import NotFound from './components/views/NotFound.jsx'
 
 function App() {
 
@@ -32,11 +34,19 @@ function App() {
         </ProtectedRoute>
       }/>
 
+      <Route path='/admin' element={
+        <ProtectedRoute>
+          <Admin />
+        </ProtectedRoute>
+      } />
+
       {/* <Route path='/read/:workId' element={
         <ProtectedRoute>
           <ReaderPage />
         </ProtectedRoute>
       } /> */}
+
+      <Route path='*' element={<NotFound />} />
 
     </Route>
   </Routes>

@@ -10,7 +10,15 @@ export default function Navbar() {
       <nav className="site-nav">
         <Link to="/" className="site-brand">OpenBook</Link>
 
+
         <div className="site-nav__links">
+
+          {user?.role === "admin" && (
+            <Link to="/admin" className="site-nav__link">
+                Administración
+            </Link>
+          )}
+          
           <Link to="/" className="site-nav__link">Inicio</Link>
           {!user ? (
             <>

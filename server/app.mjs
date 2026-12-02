@@ -5,6 +5,7 @@ import dotenv from "dotenv";
 import authRoutes from "./routes/authRoutes.mjs";
 import bookRoutes from "./routes/bookRoutes.mjs";
 import userRoutes from "./routes/userRoutes.mjs"
+import adminRoutes from "./routes/adminRoutes.mjs";
 
 dotenv.config();
 
@@ -20,6 +21,7 @@ app.use(cors());
 app.use('/api/auth', authRoutes);
 app.use('/api/books', bookRoutes);
 app.use('/api/users', userRoutes);
+app.use("/api/admin", adminRoutes);
 
 const startServer = async () => {
     await connectDB();
