@@ -19,7 +19,7 @@ Copiá `.env.example` a `.env` y completá las variables:
 
 ```bash
 npm install
-npm start
+npm run server
 ```
 
 Para desarrollo con recarga automática:
@@ -34,3 +34,11 @@ npm run dev
 - `/api/books`
 - `/api/users`
 - `/api/admin`
+
+## IA 
+
+Estuvo presente, bug fixes, sugerencias de estilos, errores de sintaxis y lógica (evitando que llegue al burnout basicamente), nada generado al azar
+
+## Que quedó fuera
+
+Capas de servicio y repositorio desde el comienzo, por los tiempos tuve que omitir algunas cosas que despues de una revisión de proyectos anteriores no me parecieron vitales para este.
