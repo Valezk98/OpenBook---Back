@@ -29,7 +29,7 @@ export const updateProfile = async(req, res) =>{
         const userProfile = await user.findById(req.user.userId)
 
         if(!userProfile){
-            res.status(404).json({
+            return res.status(404).json({
                 message: "Perfil de usuario no encontrado"
             })
         }
@@ -72,6 +72,9 @@ export const updateProfile = async(req, res) =>{
 
     } catch (error) {
         console.error(error)
+        if (error.code === 11000) {
+            return res.status(409).json({ message: "El email ya está registrado", field: "email" })
+        }
         res.status(500).json({ message: "Error interno", error: error.message})
     }
 }
@@ -95,9 +98,6 @@ export const deleteProfile = async(req, res) => {
         }
         //verificar la contraseña actual
         const passMatch = await bcrypt.compare(currentPassword, userProfile.password)
-
-        console.log("¿Se recibió una contraseña?", Boolean(currentPassword));
-        console.log("¿Coincide la contraseña?", passMatch);
 
         if(!passMatch){
             return res.status(400).json({ message: "La contraseña es incorrecta"})

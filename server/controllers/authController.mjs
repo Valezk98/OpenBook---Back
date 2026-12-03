@@ -8,6 +8,14 @@ export const userRegister = async (req,res)=>{
     try {
         const {name, email, password, birthDate} = req.body;
 
+        //0 - validar campos obligatorios
+        if(!name || !email || !password){
+            return res.status(400).json({
+                message: "Nombre, email y contraseña son obligatorios",
+                field: !name ? "name" : !email ? "email" : "password"
+            })
+        }
+
         //1 - si existe?
         const userExist = await user.findOne({email})
 

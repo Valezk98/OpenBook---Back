@@ -85,11 +85,7 @@ export const updateBook = async (req, res) => {
                 _id: req.params.id,
                 userId: req.user.userId
             },
-            {
-                status,
-                rating,
-                notes
-            },
+            fieldsToUpdate,
             {
                 returnDocument: "after",
                 runValidators: true
@@ -97,7 +93,7 @@ export const updateBook = async (req, res) => {
         )
 
         if(!updateBook){
-            res.status(404).json({ message : "Libro no encontrado"})
+            return res.status(404).json({ message : "Libro no encontrado"})
         }
 
         res.status(200).json({
@@ -123,7 +119,7 @@ export const deleteBook = async (req, res) =>{
         });
 
         if(!deletedBook){
-            res.status(404).json({message: "Libro no encontrado"})
+            return res.status(404).json({message: "Libro no encontrado"})
         }
 
         res.status(200).json({ message : "Libro eliminado"})

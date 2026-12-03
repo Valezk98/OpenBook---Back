@@ -53,7 +53,7 @@ export const getUserBooks = async (req,res)=>{
             return res.status(404).json({ message: "Usuario no encontrado"})
         }
 
-        const books = await book.find({ userId }).sort({ dateAdded: -1})
+        const books = await book.find({ userId }).sort({ addedAt: -1})
 
         res.status(200).json({ user: selectedUser, books })
     } catch (error) {

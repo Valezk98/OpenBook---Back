@@ -20,7 +20,7 @@ const authMiddleware = (req,res,next) =>{
 
         next()
     } catch (error) {
-        res.status(400).json({ message : "token invalido o expirado"})
+        res.status(401).json({ message : "token invalido o expirado"})
     }
 }
 
