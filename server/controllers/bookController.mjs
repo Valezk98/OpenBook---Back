@@ -11,6 +11,14 @@ export const getBooks = async (req, res) => {
         //filtro para obtener solo los libros del usuario
         const filter = { userId: req.user.userId }
 
+        //permite buscar un libro puntual por su clave de Open Library
+        //(se usa desde BookPage para saber si el libro ya está en la biblioteca)
+        const { openLibraryKey } = req.query
+
+        if (typeof openLibraryKey === "string" && openLibraryKey) {
+            filter.openLibraryKey = openLibraryKey
+        }
+
         //obtener todos los libros del usuario y la cantidad total
         const totalBooks = await book.countDocuments(filter)
 
