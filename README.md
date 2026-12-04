@@ -2,6 +2,10 @@
 
 API REST de OpenBook, construida con Express y MongoDB.
 
+# Health check
+
+https://obnodoback.onrender.com/api/health
+
 ## Requisitos
 
 - Node.js 20 o superior
