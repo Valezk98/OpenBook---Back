@@ -8,13 +8,6 @@ export const userRegister = async (req,res)=>{
     try {
         const {name, email, password, birthDate} = req.body;
 
-        //0 - validar campos obligatorios
-        if(!name || !email || !password){
-            return res.status(400).json({
-                message: "Nombre, email y contraseña son obligatorios",
-                field: !name ? "name" : !email ? "email" : "password"
-            })
-        }
 
         //1 - si existe?
         const userExist = await user.findOne({email})
@@ -23,19 +16,8 @@ export const userRegister = async (req,res)=>{
             return res.status(400).json({message: 'El mail ingresado ya está registrado', field: 'email'})
         }
 
-        //2 - validar la fecha de nacimiento
+        //2 - la fecha ya fue validada por el middleware; se convierte para Mongoose
         const parsedBirthDate = new Date(`${birthDate}T00:00:00Z`);
-
-         if (
-            !birthDate ||
-            Number.isNaN(parsedBirthDate.getTime()) ||
-            parsedBirthDate > new Date()
-        ) {
-            return res.status(400).json({
-                message: "La fecha de nacimiento no es válida",
-                field: "birthDate"
-            });
-        }
 
         //3- encriptado de pass
         const hashedPassword = await bcrypt.hash(password, 10)
