@@ -18,6 +18,7 @@ Copiá `.env.example` a `.env` y completá las variables:
 - `MONGO_DB`: URI de conexión a MongoDB.
 - `JWT_SECRET`: secreto usado para firmar los tokens.
 - `PORT`: opcional, por defecto `4000`.
+- `FRONTEND_URL`: origen(es) permitidos por CORS, separados por coma (ej: `https://app-openbook.netlify.app,http://localhost:5173`).
 
 ## Ejecución
 

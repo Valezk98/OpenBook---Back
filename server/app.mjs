@@ -19,7 +19,11 @@ const allowedOrigins = process.env.FRONTEND_URL
     : true;
 
 app.use(express.json());
-app.use(cors({ origin: allowedOrigins }));
+app.use(cors({
+    origin: allowedOrigins,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}));
 
 //health check
 app.get("/api/health", (req, res) => {
